@@ -14,14 +14,21 @@ silver-sentinel-ecosystem/          # NOT a git repo; just a parent folder
   silver-sentinel-android/          # own git repo: README, CLAUDE.md
   silver-sentinel-web/              # own git repo: README, CLAUDE.md, .gitignore
   silver-sentinel-specs/            # own git repo
-    CLAUDE.md, README.md, git-guidelines.md
-    skills/                         # this folder
+    CLAUDE.md, README.md, db-design-choices.md
+    Planning/
+    Analysis/                       # business-logic-v1.1.md
+    Design/                         # db-schema/
+    Development/
+      skills/                       # this folder
+    Testing/
+    Deployment/                     # git-guidelines.md
+    Maintenance/
 ```
 
 ## Rules
 
 1. The ecosystem root is **not** a repository. Run git inside each child. *Miss → `git` says "not a git repository" or, worse, you commit to the wrong repo.*
-2. Skills live in `silver-sentinel-specs/skills/` (handoff.md; root CLAUDE.md reads `*-specs/skills/*.md`).
+2. Skills live in `silver-sentinel-specs/Development/skills/` (handoff.md; root CLAUDE.md reads `*-specs/Development/skills/*.md`).
 3. Where new code goes inside api/web/android: **undecided** (no stack chosen). Record the layout here when it is.
 4. `INBOX.md` is the only non-numbered file in `skills/`.
 

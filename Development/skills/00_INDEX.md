@@ -12,7 +12,7 @@
 |---|---|
 | New to the project | 01, 02, 15, 16 |
 | Writing code | 03, 04, 14 |
-| Committing, branching, tagging | 03 (commits), 10, `../git-guidelines.md` |
+| Committing, branching, tagging | 03 (commits), 10, `../../Deployment/git-guidelines.md` |
 | Adding an endpoint | 08, 04, 09 |
 | Touching data | 07, 04 |
 | Releasing | 10, 11 |

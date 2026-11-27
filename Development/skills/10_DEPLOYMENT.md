@@ -2,7 +2,7 @@
 
 **Purpose:** how code moves to production and how tags are named. This is the most concrete part of the project today.
 
-**Confidence note:** verified against `silver-sentinel-specs/git-guidelines.md` (specs `2c3edff`) on 2026-11-12. Hosting/deploy targets are unknown. The code wins (see 16).
+**Confidence note:** verified against `silver-sentinel-specs/Deployment/git-guidelines.md` (specs `2c3edff`) on 2026-11-12. Hosting/deploy targets are unknown. The code wins (see 16).
 
 ## Branch model
 
