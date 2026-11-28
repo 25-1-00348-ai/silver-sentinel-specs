@@ -47,3 +47,6 @@ client → `silver-sentinel-api` REST (`/buses/nearby`, `/buses/{id}`, `/routes`
 1. Stale "regulatory compliance" description in web/CLAUDE.md (above) — wrong specs get built.
 2. No stack chosen for any component.
 3. `git-guidelines.md` still has `code-name`/`<feature1>` placeholders.
+
+### Decision: Web is Nuxt on Node.js 24, hosted on Vercel Hobby (2026-11-28, user)
+**Status:** accepted. **Choice:** Nuxt 4, Yarn through Corepack, prerendered static pages. **Consequences:** server routes must finish within 10 s; no server routes exist yet.

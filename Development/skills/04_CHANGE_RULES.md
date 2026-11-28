@@ -35,3 +35,10 @@ Auth (`/auth/login`, "if time allows") touches every client; treat as high risk 
 ## Retest after a change
 
 Not defined yet; see 11.
+
+### L6 — Data practices and published policies (web ↔ schema ↔ business logic)
+Added 2026-11-28; real files, not candidates.
+1. `silver-sentinel-web/shared/data-inventory.ts` (storage keys, server records, third parties).
+2. `silver-sentinel-web/app/pages/{privacy,terms,cookies,data-deletion}.vue`.
+3. Schema migrations, `Analysis/business-logic-*.md`, and any new dependency or host.
+*Miss → the published policy says something untrue.* Full rule: `silver-sentinel-web/AGENTS.md`.

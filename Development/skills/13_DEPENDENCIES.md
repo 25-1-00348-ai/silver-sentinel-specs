@@ -13,3 +13,13 @@ Each dependency gets a row: reason, upgrade traps, alternatives rejected. Record
 | Supabase (**unverified**) | named in api/CLAUDE.md | — | — |
 
 Commit scope for dependency bumps: `deps`.
+
+## Web (added 2026-11-28, `silver-sentinel-web/package.json`)
+
+| Dependency | Reason | Traps | Rejected alternatives |
+|---|---|---|---|
+| Node.js 24 LTS, Yarn 4 via Corepack | Requested stack | Run `corepack enable` once | npm |
+| nuxt, vue, vue-router | Web framework, prerendering | Writes its own sessionStorage keys; recheck the Cookie Policy on upgrade | — |
+| vitest, @nuxt/test-utils, @vue/test-utils, happy-dom | Unit and component tests | — | — |
+| typescript (~6.0), vue-tsc, @types/node | Typecheck | TypeScript 7 not tried | — |
+| Vercel (Hobby) | Web hosting | Server functions capped at 10 s here | — |
