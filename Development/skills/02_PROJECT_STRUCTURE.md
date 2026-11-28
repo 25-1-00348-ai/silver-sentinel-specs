@@ -17,8 +17,9 @@ silver-sentinel-ecosystem/          # NOT a git repo; just a parent folder
     CLAUDE.md, README.md, db-design-choices.md
     Planning/
     Analysis/                       # business-logic-v1.1.md
-    Design/                         # db-schema/
+    Design/
     Development/
+      migration/                    # SQL snapshots and migrations (v1.0.0.sql)
       skills/                       # this folder
     Testing/
     Deployment/                     # git-guidelines.md

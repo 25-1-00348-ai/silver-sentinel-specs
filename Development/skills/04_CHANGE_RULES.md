@@ -14,7 +14,7 @@
 *Miss → the other client breaks at runtime; two clients ship on different schedules, so there is no compile-time check.*
 
 ### L2 — Database schema ↔ API ↔ spec schema
-1. Migration (location TBD).
+1. Migration (`silver-sentinel-specs/Development/migration/`).
 2. API model/queries.
 3. `silver-sentinel-specs/schema`.
 *Miss → API errors on missing columns or silently drops new fields.*

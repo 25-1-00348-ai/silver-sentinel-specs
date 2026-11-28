@@ -10,13 +10,13 @@
 |---|---|
 | Engine | Supabase named in api/CLAUDE.md (**unverified**; README undecided) |
 | Tables | none; domain implies buses, routes, reports, confirmations, users (inferred) |
-| Migrations | none; location undecided |
+| Migrations | SQL files in `silver-sentinel-specs/Development/migration/` (initial snapshot `v1.0.0.sql`; versioning in db-design-choices.md §9); tool undecided |
 
 ## Decisions needed (record in 01 as they are made)
 
 1. Identity strategy (UUID vs serial); which ids clients may see.
 2. Delete policy (soft vs hard). Reports are crowdsourced, so history likely matters.
-3. Migration tool and where it lives (api repo vs specs `schema`).
+3. Migration tool (files live in `Development/migration/`).
 4. Who may write directly: if Supabase row-level security is used, policies become a lockstep set with the API (04 L2, 09).
 
 ## Rule (carried from git-guidelines)

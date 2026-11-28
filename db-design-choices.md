@@ -347,9 +347,9 @@ CREATE INDEX IF NOT EXISTS idx_note_workspace ON note (workspace_uuid);
 - **When a new change column is added, backfill it from `created_at`,** so existing rows read as
   clean instead of being pushed all over again.
 
-### SQL file versioning (`Design/db-schema/`)
+### SQL file versioning (`Development/migration/`)
 
-Two kinds of files live in `*-specs/Design/db-schema/`, and each bumps a different part of the version:
+Two kinds of files live in `*-specs/Development/migration/`, and each bumps a different part of the version:
 
 | Kind | Created when | Version bump | Example |
 |---|---|---|---|
