@@ -42,3 +42,10 @@ Added 2026-11-28; real files, not candidates.
 2. `silver-sentinel-web/app/pages/{privacy,terms,cookies,data-deletion}.vue`.
 3. Schema migrations, `Analysis/business-logic-*.md`, and any new dependency or host.
 *Miss → the published policy says something untrue.* Full rule: `silver-sentinel-web/AGENTS.md`.
+
+### L7 — Theme colors (web ↔ specs ↔ Android)
+Added 2026-12-08; real files.
+1. `silver-sentinel-web/app/assets/css/tokens.css` (source of truth).
+2. `silver-sentinel-specs/Design/UI/UX/design-system.md`.
+3. `silver-sentinel-android/app/src/main/java/com/dasaka/sentri/ui/theme/Theme.kt`.
+*Miss → the Android app drifts from the brand colors; no test compares it.*

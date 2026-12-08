@@ -6,6 +6,8 @@
 
 > **State of the project (verified):** all four repos contain only an initial commit and a README. There is no code, schema, CI, or tests. These documents therefore record the *plan and conventions* and flag every open decision. Most were written to be filled in as code lands; each says so at the top.
 
+> **Superseded (2026-12-08):** the state note above is out of date; code and schema now exist. For current state, findings and traceability read `../handoff/README.md` first. Documents dated 2026-11-12 have not been rechecked.
+
 ## Reading order by task
 
 | Task | Read |
@@ -48,5 +50,6 @@ Add an entry to `INBOX.md` (a rough entry beats none) or edit a document directl
 
 ## Changelog (newest first)
 
+- 2026-12-08 — Added `../handoff/` (audit of all four repositories). Added 04 L7. Android UI decided: Jetpack Compose.
 - 2026-11-12 — User decisions: product name **Dasaka**, code name `silver-sentinel`, tag short code `SS` (prefixes `WSS/BSS/ASS/SSS`), Android scope `silver-sentinel-android`. Updated 01, 02, 03, 04, 06, 07, 08, 10, 15. `git-guidelines.md` itself not yet updated.
 - 2026-11-12 — Initial set generated from READMEs, `CLAUDE.md` files and `git-guidelines.md`. No code existed.
