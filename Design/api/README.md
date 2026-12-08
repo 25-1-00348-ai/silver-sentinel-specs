@@ -1,7 +1,9 @@
 # Dasaka API reference
 
 For developers of the web and Android clients. Describes `silver-sentinel-api` with schema
-v1.0.0 plus migrations v1.0.1 and v1.0.2. No client uses it yet.
+v1.0.0 plus migrations v1.0.1 and v1.0.2. The Android app uses the guest routes for bus types,
+routes, route stops, schedules and fares. It follows `next_cursor`, keeps a repeated `uuid` once,
+and treats a repeated cursor or a `null` required field as an unreadable reply.
 
 ## Basics
 
