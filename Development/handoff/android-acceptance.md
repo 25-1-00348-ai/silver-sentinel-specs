@@ -90,3 +90,16 @@ The 48 dp target is Android's Material guidance; the web design system uses 44 p
 | Which reports riders can respond to (F-15) | M5 |
 
 **Decided (2026-12-08, project user):** the Android UI uses Jetpack Compose; the app name is Sentri; Francois-Beltran builds sign-in and adds route data (dummy for now).
+
+## Progress (2026-12-08)
+
+The criteria above are still proposed. Evidence is in `silver-sentinel-android/docs/`.
+
+| ID | State |
+|---|---|
+| AC-02 | Not met: instrumented tests ran on Android 13 only |
+| AC-10 | Partly: stops, departures and fares pass with fake data; not seen with live data |
+| AC-11 | Partly: search by route; search by stop waits for F-14 |
+| AC-12 | Met by unit tests |
+| AC-13 | Met by UI tests |
+| AC-53 | Partly: labels, 48 dp height and 200% text tested; TalkBack and contrast not checked |
