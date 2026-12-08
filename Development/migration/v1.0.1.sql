@@ -251,8 +251,8 @@ BEGIN
   IF p_kind <> 'flag' THEN
     IF r.account_uuid = p_account THEN PERFORM ss_fail('OWN_REPORT'); END IF;
     IF mine && ARRAY['confirm', 'dispute']::response_kind[] THEN PERFORM ss_fail('CONFLICT'); END IF;
-    IF r.reported_at < now() - CASE r.type WHEN 'occupancy' THEN interval '15 minutes'
-         WHEN 'arrival' THEN interval '30 minutes' ELSE interval '30 days' END THEN
+    IF r.reported_at < now() - (CASE r.type WHEN 'occupancy' THEN interval '15 minutes'
+         WHEN 'arrival' THEN interval '30 minutes' ELSE interval '30 days' END) THEN
       PERFORM ss_fail('REPORT_STALE');
     END IF;
   END IF;
