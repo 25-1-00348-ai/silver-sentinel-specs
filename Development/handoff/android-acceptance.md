@@ -97,7 +97,7 @@ The criteria above are still proposed. Evidence is in `silver-sentinel-android/d
 
 | ID | State |
 |---|---|
-| AC-02 | Not met: instrumented tests ran on Android 13 only |
+| AC-02 | Met: 21 instrumented tests passed on API 26 and API 36 emulators (2026-12-09) |
 | AC-10 | Partly: stops, departures and fares pass with fake data; not seen with live data |
 | AC-11 | Partly: search by route; search by stop waits for F-14 |
 | AC-12 | Met by unit tests |
