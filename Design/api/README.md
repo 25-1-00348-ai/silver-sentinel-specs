@@ -16,8 +16,10 @@ and treats a repeated cursor or a `null` required field as an unreadable reply.
 
 ## Authentication and access
 
-`Authorization: Bearer <token>`. **Sign-in is a stub**: Google Sign-In is not built and no
-route issues tokens. Developers mint them with `python -m sentinel.auth <account_uuid>`.
+`Authorization: Bearer <token>`. Tokens come from `POST /api/auth/google` (below). The whole
+design is in `Design/auth/google-sign-in.md`. A token lasts 12 hours and has no refresh: the
+client signs in with Google again. Developers can also mint one with
+`python -m sentinel.auth <account_uuid>`.
 
 | Short | Meaning |
 |---|---|
@@ -55,6 +57,24 @@ Lists return `{"items": [...], "next_cursor": ...}`. Treat cursors as opaque.
 
 Money is a string with two decimals here. For a stale or absent live entry, show the schedule
 or fare lists as the fallback.
+
+## Sign-in (Guest)
+
+### `POST /api/auth/google`
+
+Body `{"id_token": "<Google ID token>"}`. The token must be issued for a client id in the API's
+`GOOGLE_CLIENT_ID`, by Google, not yet expired (Google tokens last one hour), for a verified email.
+
+| Result | `opCode` | `data` |
+|---|---|---|
+| Signed in; the account was found or created | `OK` | `token`, `expires_at`, `new_account`, `profile` (same fields as `GET /api/me`) |
+| `id_token` missing, empty, not text or over 4096 characters | `INVALID_INPUT` | `field` |
+| Token invalid, expired, too old, wrong audience or unverified email | `UNAUTHENTICATED` | |
+| Google's keys unreachable, or the API has no `GOOGLE_CLIENT_ID` or `SESSION_SECRET` | `UNAVAILABLE` | |
+| The email belongs to a different Google account | `CONFLICT` | |
+
+A suspended account or one awaiting deletion still receives a token, so the client can read
+`GET /api/me` and show the reason. The reply never includes the Google id or the email.
 
 ## Account (C)
 
