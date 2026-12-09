@@ -19,7 +19,7 @@ built or run:** the Android sign-in, and any real Google sign-in.
 | D3 | Session lifetime | 12 hours, no refresh token | Keeps the existing stub format; suspension and deletion are already checked on every request |
 | D4 | Current privacy notice version (F-11) | `2026-11-30`, the effective date on the web Privacy Policy | A real, visible version that exists today. App and web change it together |
 | D5 | Who can sign in | Any Google account with a verified email. A new account is a contributor | Matches the business logic; staff roles stay a database change (F-12) |
-| D6 | Replay protection | The ID token must have been issued within the last 5 minutes (`iat`); the API stores nothing | A nonce check needs server memory, which the API does not have |
+| D6 | Replay protection | The API checks Google's signature, audience, issuer, verified email and expiry (`exp`, one hour), and that `iat` is not in the future. It stores nothing and sets no shorter age limit. **Changed 2026-12-09** from "issued within 5 minutes" | A nonce check needs server memory, which the API does not have. The 5-minute limit was wrong: Google Play services gives the app the same cached token for up to an hour, so it rejected real sign-ins (seen on a real phone, token 55 minutes old) |
 
 ## Flow
 
@@ -42,7 +42,7 @@ Request: `{"id_token": "<Google ID token>"}`.
 |---|---|---|
 | Signed in, account found or created | `OK` | `{token, expires_at, new_account, profile}` (`profile` is the `GET /api/me` shape) |
 | Token missing or not a string | `INVALID_INPUT` | |
-| Token invalid, expired, issued more than 5 minutes ago, wrong audience, or email not verified | `UNAUTHENTICATED` | |
+| Token invalid, expired, issued in the future, wrong audience, or email not verified | `UNAUTHENTICATED` | |
 | Google's keys could not be fetched | `UNAVAILABLE` | |
 | The email belongs to a different Google account | `CONFLICT` | |
 
@@ -107,7 +107,7 @@ app stores no new data on the device.
 | ID | Passes when | Check |
 |---|---|---|
 | AC-30 | Signing in twice with the same Google user gives one account; a different user gives another | API test with a faked Google check |
-| AC-30a | A bad, expired, old, wrong-audience or unverified-email token is refused with `UNAUTHENTICATED` | API test |
+| AC-30a | A bad, expired, future-dated, wrong-audience or unverified-email token is refused with `UNAUTHENTICATED` | API test |
 | AC-31 | Contribution is blocked until the current notice version is accepted | UI test |
 | AC-32 | Suspended and deletion-pending accounts get a token and the app shows their message | API test and UI test |
 | AC-34 | No token or account data is written to storage | Code review and a test that the app writes no new file |

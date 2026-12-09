@@ -63,7 +63,7 @@ or fare lists as the fallback.
 ### `POST /api/auth/google`
 
 Body `{"id_token": "<Google ID token>"}`. The token must be issued for a client id in the API's
-`GOOGLE_CLIENT_ID`, by Google, within the last 5 minutes, for a verified email.
+`GOOGLE_CLIENT_ID`, by Google, not yet expired (Google tokens last one hour), for a verified email.
 
 | Result | `opCode` | `data` |
 |---|---|---|
