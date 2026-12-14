@@ -19,7 +19,7 @@ interactive screens in `silver-sentinel-android`.
 | U3 | Guest access & lazy sign-in gate | Launch directly into `S1` (Routes) without login. Trigger `S5` (Google Sign-In + Consent) only when a Guest taps `+ Report`, `★`, `Still true`/`Wrong`/`Flag`, or `Continue with Google` | Satisfies `SR2` (browse without login) and `BR15` / `AC-31` (block contributions until notice version `2026-11-30` is accepted) |
 | U4 | Reporting form structure (`S3`) | Single-screen scrollable form with fixed buttons only (zero free-text fields); required `Bus type` placed immediately after `Route` | Enforces `SR4`, `BR25`, and `AC-40`; eliminates typing on moving buses and keeps median submit time `<= 15 s` |
 | U5 | Live updates & offline presentation | Poll `GET /api/routes/{id}/live` every `45 s` (within `30–60 s`) only while `S2` is in `STARTED`/`RESUMED`; pause on `STOPPED`. Show pull-to-refresh and a `"Last updated <time>"` offline banner over cached data | Meets `BR20`, `BR23`, `AC-22`, and `AC-23` while conserving 3G bandwidth (`<= 100 KB` per key screen, `AC-24`) |
-| U6 | Location check & manual fallback UX | Request location **once** when the rider taps `Send report`. Never show a live map or store/log coordinates. If permission is denied, GPS is off, or accuracy `> 50 m`, offer a 1-tap fallback to submit with the chosen stop (tagged `"Location not verified"`) | Satisfies `BR1`–`BR4`, `AC-41`, and `AC-42` without trapping riders who have weak indoor/roadside GPS |
+| U6 | Location check & manual fallback UX | Request location **once** when the rider taps `Send report` (and when a queued offline report is sent). Never show a live map or store/log coordinates. Only when permission is denied, GPS is off, or accuracy `> 50 m`, offer a 1-tap fallback to submit with the chosen stop (tagged `"Location not verified"`). If GPS succeeds and the server returns `TOO_FAR`, offer only **Retry location** or **Cancel** | Satisfies `BR1`–`BR4`, `AC-41`, and `AC-42` without allowing riders to bypass the 300 m proximity check |
 | U7 | Status, confidence & stale fallback | Never rely on color alone. Pair every status badge (`Verified`, `Unconfirmed`, `Stale`) with text, bus type, confidence (`Low`/`Medium`/`High`), and relative age (`"Reported X min ago"`). Expired entries show `Stale` plus the baseline schedule or last known fare with its age | Meets `SR3`, `BR7`–`BR9`, `AC-20`, `AC-21`, and WCAG AA accessibility (`AC-53`) |
 | U8 | Half-window `"Still true?"` prompt | In-app inline card on `S2` for signed-in Contributors when arrival age `> 15 min` (half of 30 min) or occupancy age `> 7.5 min` (half of 15 min). No push notifications | Matches `BR22`, `AC-50`, and MVP out-of-scope rules (no push notifications) |
 | U9 | Restricted account visibility | On `S6` (and when blocked on `S3`), show a persistent banner for `SUSPENDED` (displaying `reason` and `appeal_email`) or `DELETION_PENDING`, while keeping read-only browsing accessible | Matches `BR16`, `D4`/`D6` in `google-sign-in.md`, and `AC-32` |
@@ -35,16 +35,18 @@ interactive screens in `silver-sentinel-android`.
 [Ready]
    │ tap "Send report" (client mints report uuid once)
    ├── offline? ──► [Waiting for signal]
-   │                    ├── signal returns within 300 s ──► [Sending] (sends queued_seconds)
-   │                    └── > 300 s elapsed ──────────────► [Discarded] ("Report expired after 5 min")
-   │
-   └── online ───► single-shot location check (unless stop-list fallback chosen)
-                        ├── GPS denied / accuracy > 50 m ──► [Not sent: LOCATION_INACCURATE]
-                        │                                    (actions: Retry GPS | Submit with stop list)
-                        └── GPS ok or stop-list fallback ──► [Sending] (POST /api/reports)
-                                                                ├── opCode OK/SAVED/ALREADY_DONE ──► [Sent]
-                                                                └── error / timeout ───────────────► [Not sent]
-                                                                                                     (Retry reuses same uuid)
+   │                    ├── > 300 s elapsed ──────────────► [Discarded] ("Report expired after 5 min")
+   │                    └── signal returns within 300 s ──┐
+   │                                                      ▼
+   └── online ──────────────────────────────────► single-shot location check (unless stop-list fallback chosen for unusable GPS)
+                                                       ├── GPS off / denied / accuracy > 50 m ──► [Not sent: LOCATION_INACCURATE]
+                                                       │                                          (actions: Retry location | Submit with stop list)
+                                                       └── GPS ok or stop-list fallback ───────► [Sending] (POST /api/reports + queued_seconds)
+                                                                                                     ├── opCode OK/SAVED/ALREADY_DONE ──► [Sent]
+                                                                                                     ├── opCode TOO_FAR ────────────────► [Not sent: TOO_FAR]
+                                                                                                     │                                    (actions: Retry location | Cancel)
+                                                                                                     └── other error / timeout ─────────► [Not sent]
+                                                                                                                                          (Retry reuses same uuid)
 ```
 
 Rules:
@@ -52,8 +54,11 @@ Rules:
    request (`SAVED` or `ALREADY_DONE`, `AC-45`).
 2. **Idempotent retries.** A retry after `Not sent` reuses the original client-generated `uuid` so
    the server stores at most one report (`AC-43`).
-3. **5-minute offline cap.** Queued reports older than `300 s` are discarded locally and the rider is
-   told clearly (`AC-44`).
+3. **5-minute offline cap and send-time proximity check.** Queued reports older than `300 s` are
+   discarded locally and the rider is told clearly (`AC-44`). When signal returns within `300 s`,
+   the proximity location check runs before sending.
+4. **No bypassing `TOO_FAR`.** When a valid GPS fix is more than ~300 m from the route, offer only
+   **Retry location** or **Cancel** — never the stop-list fallback.
 
 ### 2. Sign-in & privacy consent gate (`S5` — `BR15`, `AC-30`, `AC-31`, `AC-34`)
 
@@ -92,12 +97,12 @@ Target package in `silver-sentinel-android`: `com.dasaka.sentri.ui.components` (
 |---|---|---|---|
 | `SentriTopBar` | `title`, optional `subtitle`, `onBack`, optional `actions` | Standard, Back, With Favorite + Report CTA | `56.dp` height; `48.dp` icon buttons; `contentDescription` on icons |
 | `SentriBottomNav` | `currentTab`, `onSelectTab` | `Routes`, `Saved`, `Account` | `64.dp` height; active pill + bold text; never relies on color alone |
-| `StatusBadge` | `status: LiveStatus` (`VERIFIED`, `UNCONFIRMED`, `STALE`, `LOCATION_UNVERIFIED`) | Distinct tinted surface + WCAG AA text | Always renders visible text label; `semantics { contentDescription = ... }` |
+| `StatusBadge` | `status: LiveStatus` (`VERIFIED`, `UNCONFIRMED`, `STALE`, `LOCATION_UNVERIFIED`) | Uses `design-system.md` tokens only (brand fill vs. bordered surface) | Always renders visible text label; `semantics { contentDescription = ... }` |
 | `RouteCard` | `code`, `name`, `subtitle`, `stopCount`, `liveSummary`, `onClick` | Default, Pressed, Offline cached | `12.dp` radius, `1.dp` border; stacks cleanly at `200%` font scale |
-| `LiveStopCard` | `rank`, `stopName`, `busType`, `status`, `confidence`, `ageText`, `values`, `showStillTruePrompt`, `onRespond` | Fresh, Half-window prompt, Stale fallback, Responded | Value tiles wrap to 1 column at `200%` font scale; `48.dp` response buttons |
+| `LiveReportCard` | `stopName`, `busType`, `value`, `status`, `confidence`, `ageText`, `showStillTruePrompt`, `onRespond` | Fresh, Half-window prompt, Stale fallback, Responded | One card or dedicated response row per individual report (never one row covering two reports); `48.dp` response buttons |
 | `FixedChoiceGroup` | `options`, `selected`, `onSelect` | Single-select (`FlowRow` / stacked buttons) | Minimum `48.dp` button height; `semantics { selected = ... }` |
-| `SendStatusBanner` | `state: SendState`, `message`, optional `onRetry`, optional `onFallbackStopList` | `Ready`, `Sending`, `Sent`, `NotSent`, `WaitingForSignal`, `Discarded` | Live region (`LiveRegionMode.Polite`) so TalkBack announces status updates |
-| `OfflineCacheBanner` | `lastUpdatedText` | Visible only when offline with cached data | High-contrast warning tint; placed above scrollable list |
+| `SendStatusBanner` | `state: SendState`, `message`, optional `onRetry`, optional `onCancel`, optional `onFallbackStopList` | `Ready`, `Sending`, `Sent`, `NotSent`, `WaitingForSignal`, `Discarded` | Placed above the fold near the top of `S3`; live region (`LiveRegionMode.Polite`) so TalkBack announces status updates |
+| `OfflineCacheBanner` | `lastUpdatedText` | Visible only when offline with cached data | Uses `design-system.md` surface/border/text tokens; placed above scrollable list |
 | `AccountStatusBanner` | `status`, `reason`, `appealEmail` | `Suspended`, `DeletionPending` | Selectable/tappable appeal email; visible at top of `S6` |
 | `ScreenStateView` | `state: Loading \| Empty \| Error` + `onRetry` | Skeleton/spinner, Empty explanation, Error + `48.dp` Retry button | Used consistently across `S1`, `S2`, and `S4` (`AC-13`) |
 
@@ -110,16 +115,16 @@ localized string resource in `localization-strings.md` plus a concrete next step
 
 | `opCode` | Trigger | User-facing message summary | UI next step |
 |---|---|---|---|
-| `TOO_FAR` | `POST /api/reports` | You appear more than ~300 m from this route's stops | Offer **Retry GPS** or **Submit with stop list** |
-| `LOCATION_INACCURATE` | `POST /api/reports` | GPS accuracy is weaker than 50 m | Offer **Retry GPS** or **Submit with stop list** |
+| `TOO_FAR` | `POST /api/reports` | You appear more than ~300 m from this route's stops | Offer **Retry location** or **Cancel** only (no stop-list fallback) |
+| `LOCATION_INACCURATE` | `POST /api/reports` | GPS accuracy is weaker than 50 m | Offer **Retry location** or **Submit with stop list** |
 | `RATE_LIMITED` | `POST /api/reports` | One report per route and type is allowed every 5 minutes | Disable immediate retry; show wait guidance |
 | `DAILY_LIMIT` | `POST /api/reports` | Daily limit of 30 reports reached | Inform rider they can report again tomorrow |
 | `REPORT_STALE` | `POST /api/reports` or `/responses` | Queued report expired (> 5 min) or target entry is too old | Clear stale queue item; invite fresh report |
 | `CONSENT_REQUIRED` | Any write route | Updated privacy notice must be accepted before contributing | Navigate directly to `S5` Consent screen |
 | `OWN_REPORT` | `POST /api/reports/{id}/responses` | You cannot confirm or dispute your own report | Hide/disable confirm & dispute on own report with inline note |
-| `CONFLICT` | Responses, favorites, sign-in | Already confirmed/disputed (mutually exclusive) or already exists | Refresh entry/list and show current state |
-| `SUSPENDED` | Any write route | Account is suspended (shows `data.reason` & `data.appeal_email`) | Show restriction banner and link to `S6` |
-| `DELETION_PENDING` | Any write route | Account is scheduled for deletion | Show deletion notice on `S6`; keep read-only browsing |
+| `CONFLICT` | Responses (`err_conflict_response`), favorites (`err_conflict_favorite`), or sign-in (`err_conflict_account`) | Context-specific: already responded to this report / already saved in favorites / email belongs to another Google account | Refresh entry/list or ask rider to switch Google account |
+| `SUSPENDED` | Any write route | Account is suspended (shows `data.reason` & `data.appeal_email`) | Disable writes; show restriction banner and link to `S6` |
+| `DELETION_PENDING` | Any write route | Account is scheduled for deletion | Disable writes; show deletion notice on `S6`; keep read-only browsing |
 | `UNAUTHENTICATED` | Any authenticated route | Session expired (12 h lifetime) | Attempt silent Google re-auth; if needed, open `S5` |
 | `UNAVAILABLE` | Any route | Service temporarily unreachable | Show retry button; show cached schedules if available |
 

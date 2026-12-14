@@ -92,14 +92,14 @@ Bottom Navigation (3 tabs)
   2. **Segmented tabs:** `Live` | `Schedules` | `Fares`.
   3. **Live tab (default):**
      - Ordered stop list (`rank` order).
-     - Each live card displays:
+     - Each reported value (Arrival or Occupancy) has its own live card (or dedicated response row) so responses always target one report unambiguously:
        - Report value (Arrival status or Occupancy level)
        - **Bus type** label (e.g., `Ordinary`, `Air-conditioned`)
        - **Status badge:** `Unconfirmed` (Low confidence) or `Verified` (Medium/High confidence), or `Stale` (expired)
        - **Age:** e.g., `"Reported 3 min ago"`
        - **Stale / empty fallback:** Shows `Stale` label + baseline schedule or last known fare with its age (AC-21).
-       - **Update prompt (Signed-in only):** When an arrival or occupancy entry is past half its freshness window (7.5 min occupancy / 15 min arrival), show inline `"Still true?"` prompt with `Still true` and `Wrong` buttons (AC-50).
-       - **Response row (Signed-in only):** `Still true` (`confirm`), `Wrong` (`dispute`), and secondary `Flag` (`flag`).
+       - **Update prompt (Signed-in active Contributors only):** When an arrival or occupancy entry is past half its freshness window (7.5 min occupancy / 15 min arrival), show inline `"Still true?"` prompt with `Still true` and `Wrong` buttons (AC-50).
+       - **Response row (Signed-in active Contributors only; hidden/disabled when suspended or deletion pending):** `Still true` (`confirm`), `Wrong` (`dispute`), and secondary `Flag` (`flag`).
   4. **Schedules tab:** Day-type chips (`Weekday`, `Saturday`, `Sunday / Holiday`) + stop-ordered departure times grouped or tagged by bus type.
   5. **Fares tab:** Bus-type filter/groups showing Origin → Destination with both **Regular** and **Discounted** (student/senior/PWD) amounts.
 - **States:** Loading, Content, Pull-to-refresh, Stale fallback, Offline cached (`"Last updated ..."`), Error + Retry.
@@ -108,22 +108,24 @@ Bottom Navigation (3 tabs)
 - **Access:** Signed-in Contributor with accepted privacy consent (AC-31).
 - **API:** `POST /api/reports` (client-generated `uuid`; reused on retry — AC-43).
 - **Layout (no free-text inputs; fixed buttons only):**
-  1. **Route:** Pre-selected from Route Detail (changeable via selector).
-  2. **Bus type (required, immediately after Route):** Single-select chip group (e.g., `Ordinary`, `Air-conditioned`).
-  3. **Report type:** 3-way segmented control — `Arrival` | `Occupancy` | `Fare`.
-  4. **Type-specific inputs:**
+  1. **Send-status banner (above the fold near the top of the screen):** Surfaces `Sending`, `Sent`, `Not sent`, `Waiting for signal`, or `Discarded` immediately without scrolling.
+  2. **Route:** Pre-selected from Route Detail (changeable via selector).
+  3. **Bus type (required, immediately after Route):** Single-select chip group (e.g., `Ordinary`, `Air-conditioned`).
+  4. **Report type:** 3-way segmented control — `Arrival` | `Occupancy` | `Fare`.
+  5. **Type-specific inputs:**
      - **Arrival:** Stop picker + fixed buttons: `Arrived now`, `Delayed`, `Not coming`.
      - **Occupancy:** Stop picker + fixed buttons: `Seats available`, `Standing room only`, `Full`.
-     - **Fare:** Origin stop picker, Destination stop picker, Fare class toggle (`Regular` / `Discounted`), numeric amount field.
-  5. **Location check (on Submit tap only):**
-     - Reads phone location once at submit (never tracked continuously, never logged or saved — AC-41).
-     - If GPS is denied, off, or accuracy > 50 m: prompts rider to retry or pick their stop from the list (submitted without coordinates, tagged `"Location not verified"` — AC-42).
-  6. **Primary Submit button (`48.dp`):** Full-width brand button.
+     - **Fare:** Origin stop picker, Destination stop picker, Fare class toggle (`Regular` / `Discounted`), fixed fare amount choices / steppers.
+  6. **Location check (on Submit tap and when a queued offline report is sent):**
+     - Reads phone location once at send time (never tracked continuously, never logged or saved — AC-41).
+     - Only if GPS is denied, off, or accuracy > 50 m: prompts rider to retry or pick their stop from the list (submitted without coordinates, tagged `"Location not verified"` — AC-42).
+     - If GPS succeeds and the server returns `TOO_FAR`: offers only **Retry location** or **Cancel** (never the stop-list fallback).
+  7. **Primary Submit button (`48.dp`):** Full-width brand button.
 - **Send states (AC-45):**
   - `Sending` — spinner / disabled submit.
   - `Sent` — shown **only** after server returns `SAVED` / `ALREADY_DONE`.
   - `Not sent` — actionable error message + **Retry** button (reuses same `uuid`).
-  - `Waiting for signal` — offline queue status; auto-sent if signal returns within 5 minutes, otherwise discarded with a clear notice to the rider (AC-44).
+  - `Waiting for signal` — offline queue status; when signal returns within 5 minutes, runs the single-shot proximity check before sending; otherwise discarded with a clear notice to the rider (AC-44).
 
 ### S4. Saved (Favorites)
 - **Access:** Signed-in (Guests see a simple card explaining that sign-in lets them save routes and stops).
@@ -171,14 +173,18 @@ Every API `opCode` maps to plain-language guidance and a clear next step:
 
 | `opCode` | Rider-facing meaning & next step |
 |---|---|
-| `TOO_FAR` | You appear more than ~300 m from this route's stops. Retry when closer or select your stop manually. |
+| `TOO_FAR` | You appear more than ~300 m from this route's stops. Move closer to retry, or cancel (no stop-list bypass). |
 | `LOCATION_INACCURATE` | GPS accuracy is weak (> 50 m). Retry location or pick your stop from the list. |
 | `RATE_LIMITED` | You already submitted this report type for this route in the last 5 minutes. Try again shortly. |
 | `DAILY_LIMIT` | You reached today's 30-report limit. You can report again tomorrow. |
 | `REPORT_STALE` | Queued report expired (> 5 min) or target report is too old to confirm. Submit a fresh report instead. |
 | `CONSENT_REQUIRED` | Accept the updated privacy notice to continue contributing. Opens Consent screen. |
 | `OWN_REPORT` | You cannot confirm or dispute your own report. |
-| `CONFLICT` | You already responded to this report (or item already exists). Refresh to see latest state. |
+| `CONFLICT` | Context-specific: already responded to this report (`responses`), already saved (`favorites`), or email belongs to another Google account (`sign-in`). |
+| `SUSPENDED` | Account is suspended (shows `reason` and `appeal_email`); write actions remain disabled. |
+| `DELETION_PENDING` | Account is scheduled for deletion within 30 days; write actions remain disabled. |
+| `UNAUTHENTICATED` | Session expired; attempt silent Google sign-in or prompt the rider to sign in again. |
+| `UNAVAILABLE` | Service temporarily unreachable; retry or view cached schedules offline. |
 
 ---
 
