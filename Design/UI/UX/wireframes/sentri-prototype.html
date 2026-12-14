@@ -667,7 +667,23 @@
           errConflictAccount: "This account is already linked or updating. Try again.",
           deleteDialogTitle: "Delete your account?",
           deleteDialogBody: "Your account and personal data will be scheduled for deletion within 30 days. Contributing will be disabled right away.",
-          deleteConfirm: "Delete account"
+          deleteConfirm: "Delete account",
+          autoUpdates: "Auto-updates every 45 s",
+          stepRoute: "1. ROUTE",
+          changeRoute: "Change",
+          stepBusType: "2. BUS TYPE (REQUIRED)",
+          stepReportType: "3. REPORT TYPE",
+          stepStop: "4. STOP",
+          stepArrival: "5. ARRIVAL STATUS (TAP ONE)",
+          stepOccupancy: "5. OCCUPANCY LEVEL (TAP ONE)",
+          stepFareTrip: "4. ORIGIN & DESTINATION",
+          stepFareAmount: "5. FARE CLASS & AMOUNT (PHP)",
+          favRoutes: "FAVORITE ROUTES",
+          favStops: "FAVORITE STOPS",
+          privacyLegal: "PRIVACY & LEGAL",
+          continueGoogle: "Continue with Google",
+          signOut: "Sign out",
+          deleteMyAccount: "Delete my account"
         },
         fil: {
           routes: "Mga Ruta", saved: "Naka-save", account: "Account",
@@ -703,7 +719,23 @@
           errConflictAccount: "Naka-link na o ina-update ang account na ito. Subukan muli.",
           deleteDialogTitle: "Burahin ang iyong account?",
           deleteDialogBody: "Nakatakdang burahin ang iyong account at personal na datos sa loob ng 30 araw. Agad na madi-disable ang pag-uulat.",
-          deleteConfirm: "Burahin ang account"
+          deleteConfirm: "Burahin ang account",
+          autoUpdates: "Kusang nagre-refresh kada 45 s",
+          stepRoute: "1. RUTA",
+          changeRoute: "Palitan",
+          stepBusType: "2. URI NG BUS (KAILANGAN)",
+          stepReportType: "3. URI NG ULAT",
+          stepStop: "4. HINTUAN",
+          stepArrival: "5. ESTADO NG PAGDATING (PUMILI NG ISA)",
+          stepOccupancy: "5. LAMAN NG BUS (PUMILI NG ISA)",
+          stepFareTrip: "4. PINAGMULAN AT PATUTUNGUHAN",
+          stepFareAmount: "5. URI NG PAMASAHE AT HALAGA (PHP)",
+          favRoutes: "MGA PABORITONG RUTA",
+          favStops: "MGA PABORITONG HINTUAN",
+          privacyLegal: "PRIVACY AT LEGAL",
+          continueGoogle: "Magpatuloy gamit ang Google",
+          signOut: "Mag-sign out",
+          deleteMyAccount: "Burahin ang aking account"
         },
         ceb: {
           routes: "Mga Ruta", saved: "Gi-save", account: "Account",
@@ -739,7 +771,23 @@
           errConflictAccount: "Na-link na o gi-update kini nga account. Sulayi pag-usab.",
           deleteDialogTitle: "Papason ang imong account?",
           deleteDialogBody: "Nakatakdang papason ang imong account ug personal nga datos sulod sa 30 ka adlaw. Gi-disable dayon ang pag-report.",
-          deleteConfirm: "Papason ang account"
+          deleteConfirm: "Papason ang account",
+          autoUpdates: "Awtomatikong mag-refresh kada 45 s",
+          stepRoute: "1. RUTA",
+          changeRoute: "Ilisi",
+          stepBusType: "2. KLASE SA BUS (KINAHANGLAN)",
+          stepReportType: "3. KLASE SA REPORT",
+          stepStop: "4. HUNONGANAN",
+          stepArrival: "5. PAG-ABOT SA BUS (PILI OG USA)",
+          stepOccupancy: "5. KAHIMTANG SA LINGKORANAN (PILI OG USA)",
+          stepFareTrip: "4. GIKAN UG PADULONG",
+          stepFareAmount: "5. KLASE SA PLETE UG KANTIDAD (PHP)",
+          favRoutes: "PABORITONG MGA RUTA",
+          favStops: "PABORITONG MGA HUNONGANAN",
+          privacyLegal: "PRIVACY UG LEGAL",
+          continueGoogle: "Padayon gamit ang Google",
+          signOut: "Pag-sign out",
+          deleteMyAccount: "Papasa ang akong account"
         }
       };
 
@@ -985,7 +1033,7 @@
           const resp2 = state.liveResponded.stop2_occupancy;
           tabContent = `
             <div class="row-between" style="margin-bottom:10px;">
-              <span class="muted" style="font-size:12px;">Auto-updates every 45 s</span>
+              <span class="muted" style="font-size:12px;">${t('autoUpdates')}</span>
               <span class="muted" style="font-size:12px;">Updated 1 min ago</span>
             </div>
 
@@ -1196,11 +1244,11 @@
 
         if (r.type === "arrival") {
           typeBody = `
-            <div class="section-label">4. STOP</div>
+            <div class="section-label">${t('stepStop')}</div>
             <select class="select" data-change="reportField" data-arg="stop">
               ${route.stops.map(s => `<option value="${escapeHtml(s)}" ${r.stop === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join("")}
             </select>
-            <div class="section-label">5. ARRIVAL STATUS (TAP ONE)</div>
+            <div class="section-label">${t('stepArrival')}</div>
             <div class="stack-8">
               ${["Arrived now", "Delayed", "Not coming"].map(v => `
                 <button type="button" class="btn btn-block ${r.arrival === v ? 'btn-selected' : ''}" data-action="setReportField" data-arg="arrival" data-arg2="${v}">${v}</button>
@@ -1209,11 +1257,11 @@
           `;
         } else if (r.type === "occupancy") {
           typeBody = `
-            <div class="section-label">4. STOP</div>
+            <div class="section-label">${t('stepStop')}</div>
             <select class="select" data-change="reportField" data-arg="stop">
               ${route.stops.map(s => `<option value="${escapeHtml(s)}" ${r.stop === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join("")}
             </select>
-            <div class="section-label">5. OCCUPANCY LEVEL (TAP ONE)</div>
+            <div class="section-label">${t('stepOccupancy')}</div>
             <div class="stack-8">
               ${["Seats available", "Standing room only", "Full"].map(v => `
                 <button type="button" class="btn btn-block ${r.occupancy === v ? 'btn-selected' : ''}" data-action="setReportField" data-arg="occupancy" data-arg2="${v}">${v}</button>
@@ -1222,7 +1270,7 @@
           `;
         } else {
           typeBody = `
-            <div class="section-label">4. ORIGIN &amp; DESTINATION</div>
+            <div class="section-label">${t('stepFareTrip')}</div>
             <div class="stack-8">
               <select class="select" data-change="reportField" data-arg="fareOrigin">
                 ${route.stops.map(s => `<option value="${escapeHtml(s)}" ${r.fareOrigin === s ? 'selected' : ''}>From: ${escapeHtml(s)}</option>`).join("")}
@@ -1231,7 +1279,7 @@
                 ${route.stops.map(s => `<option value="${escapeHtml(s)}" ${r.fareDest === s ? 'selected' : ''}>To: ${escapeHtml(s)}</option>`).join("")}
               </select>
             </div>
-            <div class="section-label">5. FARE CLASS &amp; AMOUNT (PHP)</div>
+            <div class="section-label">${t('stepFareAmount')}</div>
             <div class="grid-2" style="margin-bottom:8px;">
               ${["Regular", "Discounted"].map(c => `
                 <button type="button" class="btn ${r.fareClass === c ? 'btn-selected' : ''}" data-action="setReportField" data-arg="fareClass" data-arg2="${c}">${c}</button>
@@ -1260,22 +1308,22 @@
             <!-- SendStatusBanner placed above the fold at the top of S3 -->
             ${renderS3StatusBanner()}
 
-            <div class="section-label">1. ROUTE</div>
+            <div class="section-label">${t('stepRoute')}</div>
             <div class="card" style="padding:8px 12px;margin-bottom:8px;">
               <div class="row-between">
                 <strong style="font-size:15px;">${route.name} (${route.code})</strong>
-                <button type="button" class="btn btn-sm" data-action="swapReportRoute">Change</button>
+                <button type="button" class="btn btn-sm" data-action="swapReportRoute">${t('changeRoute')}</button>
               </div>
             </div>
 
-            <div class="section-label">2. BUS TYPE (REQUIRED)</div>
+            <div class="section-label">${t('stepBusType')}</div>
             <div class="grid-2">
               ${["Ordinary", "Air-conditioned"].map(bt => `
                 <button type="button" class="btn ${r.busType === bt ? 'btn-selected' : ''}" data-action="setReportField" data-arg="busType" data-arg2="${bt}">${bt}</button>
               `).join("")}
             </div>
 
-            <div class="section-label">3. REPORT TYPE</div>
+            <div class="section-label">${t('stepReportType')}</div>
             <div class="grid-3">
               ${[["arrival","Arrival"],["occupancy","Occupancy"],["fare","Fare"]].map(([id,lbl]) => `
                 <button type="button" class="btn ${r.type === id ? 'btn-soft-selected' : ''}" data-action="setReportField" data-arg="type" data-arg2="${id}">${lbl}</button>
@@ -1309,7 +1357,7 @@
 
         const favRoutes = ROUTES.filter(r => state.favorites.routes.includes(r.id));
         const signedBlock = `
-          <div class="section-label">FAVORITE ROUTES</div>
+          <div class="section-label">${t('favRoutes')}</div>
           ${favRoutes.length === 0 ? '<div class="card"><p class="muted">No favorite routes yet. Tap \u2605 on any route.</p></div>' :
             favRoutes.map(r => `
               <div class="card">
@@ -1323,7 +1371,7 @@
               </div>
             `).join("")
           }
-          <div class="section-label">FAVORITE STOPS</div>
+          <div class="section-label">${t('favStops')}</div>
           ${state.favorites.stops.length === 0 ? '<div class="card"><p class="muted">No favorite stops saved.</p></div>' :
             state.favorites.stops.map(stop => `
               <div class="card">
@@ -1433,7 +1481,7 @@
               ${state.auth === "guest" ? `
                 <div class="card-title" style="margin-top:0;">Browsing as Guest</div>
                 <p class="muted" style="margin-bottom:12px;">Sign in with Google to report live arrivals, occupancy, and fares.</p>
-                <button type="button" class="btn btn-primary btn-block" data-action="go" data-arg="S5">Continue with Google</button>
+                <button type="button" class="btn btn-primary btn-block" data-action="go" data-arg="S5">${t('continueGoogle')}</button>
               ` : `
                 <div class="row-between">
                   <div style="display:flex;align-items:center;gap:12px;">
@@ -1460,7 +1508,7 @@
             </div>
 
             <div class="card">
-              <div class="section-label">PRIVACY &amp; LEGAL</div>
+              <div class="section-label">${t('privacyLegal')}</div>
               ${["Privacy Policy","Terms of Use","Cookie Notice","Data Deletion Info"].map(item => `
                 <div class="list-row" data-action="toast" data-arg="Opens ${item}">
                   <span>${item}</span><span class="muted">\u203a</span>
@@ -1470,8 +1518,8 @@
 
             ${state.auth !== "guest" ? `
               <div class="stack-8">
-                <button type="button" class="btn btn-block" data-action="signOut">Sign out</button>
-                <button type="button" class="btn btn-caution btn-block" data-action="openDeleteDialog" ${state.accountStatus === 'deletion' ? 'disabled' : ''}>Delete my account</button>
+                <button type="button" class="btn btn-block" data-action="signOut">${t('signOut')}</button>
+                <button type="button" class="btn btn-caution btn-block" data-action="openDeleteDialog" ${state.accountStatus === 'deletion' ? 'disabled' : ''}>${t('deleteMyAccount')}</button>
               </div>
             ` : ""}
           </main>

@@ -57,13 +57,16 @@ Bottom Navigation (3 tabs)
 ├── 2. Saved (Favorites — Signed-in; Guests see sign-in prompt)
 │     └── Favorite routes & stops -> opens Route Detail
 │
-└── 3. Account (Profile, Language & Status)
+└── 3. Account (Profile, Language, Theme & Status)
       ├── Guest state: Sign in with Google button + app info
       ├── Signed-in state: Display name, account status banners (Suspended / Deletion pending)
       ├── Language switcher: English / Filipino / Bisaya (labels only)
+      ├── Theme switcher: System (default) / Light / Dark
       ├── Legal links: Privacy Policy, Terms, Cookies, Data Deletion
       └── Account deletion flow
 ```
+
+> **Note:** The Android MVP may surface **About** either inside **Account** or as an optional 4th bottom tab (`Home`, `Saved`, `Account`, `About`) while keeping the core 3-tab commuter mental model intact.
 
 ---
 
