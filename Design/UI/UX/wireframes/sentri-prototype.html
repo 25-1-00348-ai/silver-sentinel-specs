@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentri (Dasaka) — Interactive Wireframe Prototype</title>
+  <style>
+    /* Strict token set from Design/UI/UX/design-system.md — no extra palette colors */
+    :root {
+      --color-bg: #f7f9f9;
+      --color-surface: #ffffff;
+      --color-text: #16211f;
+      --color-text-muted: #4d5f5c;
+      --color-border: #d5dfdd;
+      --color-brand: #0b6158;
+      --color-brand-strong: #084a43;
+      --color-on-brand: #ffffff;
+      --color-focus: #b35c00;
+      --color-backdrop: rgba(0, 0, 0, .55);
+      --font-sans: Inter, Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --size-control: 48px;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #0f1716;
+      --color-surface: #172220;
+      --color-text: #e8f0ee;
+      --color-text-muted: #a9bcb8;
+      --color-border: #2f423e;
+      --color-brand: #6fd0c2;
+      --color-brand-strong: #9be0d5;
+      --color-on-brand: #05211d;
+      --color-focus: #ffb454;
+      --color-backdrop: rgba(0, 0, 0, .70);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 28px;
+      padding: 24px 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Side Inspector Panel (outside the 360x800 phone viewport) */
+    .inspector {
+      width: 316px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .inspector h1 { margin: 0 0 4px; font-size: 16px; color: var(--color-text); }
+    .inspector p { margin: 0 0 12px; color: var(--color-text-muted); font-size: 12px; }
+    .inspector-group { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+    .inspector-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-text-muted);
+      margin-bottom: 8px;
+    }
+    .slide-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .screen-jump { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ctrl-btn.center { text-align: center; }
+    .ctrl-btn:hover { border-color: var(--color-brand); }
+    .ctrl-btn.active { background: var(--color-brand); color: var(--color-on-brand); border-color: var(--color-brand); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .toggle-row select {
+      min-height: 36px;
+      padding: 5px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: inherit;
+      font-size: 12px;
+      max-width: 170px;
+    }
+    .timer-pill {
+      display: inline-block;
+      background: var(--color-bg);
+      border: 1px solid var(--color-brand);
+      color: var(--color-brand);
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+    }
+
+    /* 360 x 800 Mobile Phone Frame (matches sentri-wireframes.svg) */
+    .phone {
+      width: 360px;
+      height: 800px;
+      border-radius: 20px;
+      background: var(--color-bg);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .status-bar {
+      height: 28px;
+      background: var(--color-surface);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .status-bar .right { font-weight: 500; font-size: 11px; color: var(--color-text-muted); }
+
+    .top-bar {
+      min-height: 56px;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .top-bar-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--color-brand);
+      color: var(--color-on-brand);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .top-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-sub { font-size: 12px; color: var(--color-text-muted); display: block; }
+
+    /* All interactive icon buttons strictly >= 48 x 48 px */
+    .icon-btn {
+      min-width: var(--size-control);
+      min-height: var(--size-control);
+      width: var(--size-control);
+      height: var(--size-control);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn.plain {
+      border: none;
+      background: transparent;
+      min-width: var(--size-control);
+      min-height: var(--size-control);
+      width: var(--size-control);
+      height: var(--size-control);
+    }
+    .icon-btn.fav-active {
+      color: var(--color-on-brand);
+      border-color: var(--color-brand);
+      background: var(--color-brand);
+    }
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--color-bg);
+      border: 1px solid var(--color-brand);
+      color: var(--color-brand);
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-text);
+    }
+    .badge.verified {
+      background: var(--color-brand);
+      border-color: var(--color-brand);
+      color: var(--color-on-brand);
+    }
+    .badge.unconfirmed {
+      background: var(--color-surface);
+      border-color: var(--color-focus);
+      color: var(--color-focus);
+    }
+    .badge.stale {
+      background: var(--color-bg);
+      border-color: var(--color-border);
+      color: var(--color-text-muted);
+    }
+    .badge.neutral {
+      background: var(--color-bg);
+      border-color: var(--color-border);
+      color: var(--color-text);
+    }
+    .badge.restricted {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-focus);
+      color: var(--color-text);
+    }
+
+    .screen-body { flex: 1; overflow-y: auto; padding: 16px; }
+
+    .offline-bar {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border-bottom: 2px solid var(--color-focus);
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .tabs {
+      height: var(--size-control);
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      min-height: var(--size-control);
+      border: none;
+      background: transparent;
+      color: var(--color-text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--color-brand);
+      font-weight: 700;
+      border-bottom-color: var(--color-brand);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--color-text-muted);
+      margin: 14px 0 8px;
+      text-transform: uppercase;
+    }
+    .section-label:first-child { margin-top: 0; }
+
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .card.clickable { cursor: pointer; }
+    .card.clickable:hover { border-color: var(--color-brand); }
+    .card.brand-accent {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-brand);
+    }
+    .card.notice {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-focus);
+      color: var(--color-text);
+    }
+    .card.alert {
+      background: var(--color-surface);
+      border: 2px solid var(--color-focus);
+      color: var(--color-text);
+    }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-title { font-size: 16px; font-weight: 700; margin: 6px 0 4px; }
+    .muted { font-size: 13px; color: var(--color-text-muted); margin: 0; }
+    .divider { height: 1px; background: var(--color-border); margin: 10px 0; }
+
+    .input, .select {
+      width: 100%;
+      height: var(--size-control);
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .input:focus, .select:focus, button:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    /* All interactive buttons strictly >= 48px height and >= 48px width */
+    .btn {
+      min-height: var(--size-control);
+      min-width: var(--size-control);
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-sm {
+      min-height: var(--size-control);
+      min-width: var(--size-control);
+      padding: 0 12px;
+      font-size: 13px;
+    }
+    .btn-primary {
+      background: var(--color-brand);
+      border-color: var(--color-brand);
+      color: var(--color-on-brand);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--color-brand-strong); border-color: var(--color-brand-strong); }
+    .btn-outline-brand { border: 1.5px solid var(--color-brand); color: var(--color-brand); }
+    .btn-selected { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-on-brand); }
+    .btn-soft-selected {
+      background: var(--color-bg);
+      border: 2px solid var(--color-brand);
+      color: var(--color-brand);
+    }
+    .btn-caution {
+      border: 1.5px solid var(--color-focus);
+      color: var(--color-text);
+    }
+    .btn-link {
+      border: none;
+      background: transparent;
+      color: var(--color-brand);
+      padding: 0;
+      justify-content: flex-start;
+    }
+    .btn-block { width: 100%; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .stack-8 { display: flex; flex-direction: column; gap: 8px; }
+
+    .value-tile {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .value-tile .k { font-size: 11px; color: var(--color-text-muted); text-transform: uppercase; display: block; }
+    .value-tile .v { font-size: 15px; font-weight: 700; margin-top: 3px; display: block; }
+
+    .prompt-box {
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-focus);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .prompt-box .title { font-size: 13px; font-weight: 700; color: var(--color-text); margin-bottom: 8px; }
+
+    .list-row {
+      min-height: var(--size-control);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      border-bottom: 1px solid var(--color-border);
+      cursor: pointer;
+    }
+    .list-row:last-child { border-bottom: none; }
+
+    .bottom-nav {
+      height: 64px;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      flex-shrink: 0;
+    }
+    .nav-item {
+      min-height: var(--size-control);
+      border: none;
+      background: transparent;
+      color: var(--color-text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .nav-pill {
+      width: 56px;
+      height: 26px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      border: 1px solid transparent;
+    }
+    .nav-item.active { color: var(--color-brand); font-weight: 700; }
+    .nav-item.active .nav-pill {
+      background: var(--color-bg);
+      border-color: var(--color-brand);
+    }
+
+    .toast {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 76px;
+      background: var(--color-brand-strong);
+      color: var(--color-on-brand);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 10;
+    }
+    .toast.show { display: block; }
+
+    /* Confirmation dialog scoped inside the 360x800 phone frame */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: var(--color-backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+    .modal-dialog {
+      position: static;
+      margin: 0;
+      width: 100%;
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+    }
+    .modal-dialog h3 { margin: 0 0 8px; font-size: 17px; }
+    .modal-dialog p { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
+
+    .js-warning {
+      padding: 24px 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--color-text);
+      background: var(--color-surface);
+      margin: 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--color-focus);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Phone Preview Frame (360 x 800, matches sentri-wireframes.svg) -->
+  <div class="phone" id="phone" data-theme="light">
+    <div id="phone-root" style="display:flex;flex-direction:column;height:100%;">
+      <div class="js-warning">
+        <strong>JavaScript is blocked in this viewer.</strong><br /><br />
+        Open <code>sentri-prototype.html</code> in <strong>Google Chrome</strong> or
+        <strong>Microsoft Edge</strong> (not inside a static preview pane) so all screens, buttons,
+        and dropdowns work interactively.
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Prototype Controls (outside the phone frame) -->
+  <aside class="inspector" id="inspector">
+    <h1>Sentri (Dasaka) Prototype</h1>
+    <p>Interactive counterpart to <strong>sentri-wireframes.svg</strong>. Uses strictly <strong>design-system.md</strong> tokens and &ge; 48 dp touch targets.</p>
+
+    <div class="inspector-group">
+      <span class="inspector-label">Switch Screens (S1–S6)</span>
+      <div class="slide-nav">
+        <button type="button" class="ctrl-btn center" data-action="prevSlide">&#9664; Prev</button>
+        <button type="button" class="ctrl-btn center" data-action="nextSlide">Next &#9654;</button>
+      </div>
+      <div class="screen-jump" id="jump-buttons">
+        <button type="button" class="ctrl-btn active" data-action="forceScreen" data-arg="S1">S1 Routes</button>
+        <button type="button" class="ctrl-btn" data-action="forceScreen" data-arg="S2">S2 Route Detail</button>
+        <button type="button" class="ctrl-btn" data-action="forceScreen" data-arg="S3">S3 Report</button>
+        <button type="button" class="ctrl-btn" data-action="forceScreen" data-arg="S4">S4 Saved</button>
+        <button type="button" class="ctrl-btn" data-action="forceScreen" data-arg="S5">S5 Sign-In</button>
+        <button type="button" class="ctrl-btn" data-action="forceScreen" data-arg="S6">S6 Account</button>
+      </div>
+    </div>
+
+    <div class="inspector-group">
+      <span class="inspector-label">Test States (Acceptance Criteria)</span>
+      <div class="toggle-row">
+        <label for="ctrl-theme">Theme (Light / Dark)</label>
+        <select id="ctrl-theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <label for="ctrl-auth">User Session</label>
+        <select id="ctrl-auth">
+          <option value="signed_in">Signed-in Contributor</option>
+          <option value="needs_consent">Signed-in (Needs Consent)</option>
+          <option value="guest">Guest (Read-only)</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <label for="ctrl-status">Account Status (S6)</label>
+        <select id="ctrl-status">
+          <option value="active">Active</option>
+          <option value="suspended">Suspended (AC-32)</option>
+          <option value="deletion">Deletion Pending (AC-32)</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <label for="ctrl-network">Network Mode</label>
+        <select id="ctrl-network">
+          <option value="online">Online (3G)</option>
+          <option value="offline">Offline (Cached / Queue)</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <label for="ctrl-gps">GPS on Submit (S3)</label>
+        <select id="ctrl-gps">
+          <option value="ok">Accurate (&lt; 50 m)</option>
+          <option value="poor">Denied / Inaccurate (&gt; 50 m)</option>
+          <option value="far">Too Far (&gt; 300 m)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="inspector-group">
+      <span class="inspector-label">Reporting Speed Test (AC-47)</span>
+      <p style="margin-bottom:6px;">Target: submit a report in <strong>15 s or less</strong>.</p>
+      <span class="timer-pill" id="report-timer">Open S3 to time a report</span>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const SCREENS = ["S1", "S2", "S3", "S4", "S5", "S6"];
+
+      const I18N = {
+        en: {
+          routes: "Routes", saved: "Saved", account: "Account",
+          searchPlaceholder: "Search route or stop...",
+          pilotRoutes: "PILOT CORRIDOR ROUTES",
+          live: "Live", schedules: "Schedules", fares: "Fares",
+          weekday: "Weekday", saturday: "Saturday", sundayHoliday: "Sun / Hol",
+          report: "+ Report", submitTitle: "Submit report",
+          sendReport: "Send report", stillTrue: "Still true", wrong: "Wrong", flag: "Flag",
+          signInTitle: "Sign in & privacy",
+          languageTitle: "Language (UI labels)",
+          consentHeading: "Privacy notice (v2026-11-30)",
+          consentIntro: "Required once before you can submit reports:",
+          consentBullet1: "Phone location is read once on submit (~300 m). Coordinates are never saved.",
+          consentBullet2: "Reports show the bus and stop \u2014 never your name or identity.",
+          consentBullet3: "Session tokens stay in memory only (never written to storage).",
+          consentBullet4: "Raw reports deleted after 90 days; delete your account anytime.",
+          acceptContinue: "Accept & Continue",
+          checkingLocation: "Checking location (~300 m)...",
+          sending: "Sending...",
+          retryLocation: "Retry location",
+          retryNow: "Retry now",
+          submitStopList: "Submit with stop list",
+          cancel: "Cancel",
+          errTooFar: "You appear to be more than 300 m from this route's stops. Move closer to retry, or cancel.",
+          errPoorGps: "Location unavailable or accuracy > 50 m. Retry location or submit with your selected stop.",
+          errSuspended: "Your account is suspended. You can still browse routes.",
+          errDeletionPending: "Your account is scheduled for deletion. Contributing is disabled.",
+          errUnauthenticated: "Sign in to submit reports or respond.",
+          errUnavailable: "Service temporarily unavailable. Try again in a moment.",
+          errConflictResponse: "You already responded to this report.",
+          errConflictFavorite: "This route or stop is already in your Saved list.",
+          errConflictAccount: "This account is already linked or updating. Try again.",
+          deleteDialogTitle: "Delete your account?",
+          deleteDialogBody: "Your account and personal data will be scheduled for deletion within 30 days. Contributing will be disabled right away.",
+          deleteConfirm: "Delete account",
+          autoUpdates: "Auto-updates every 45 s",
+          stepRoute: "1. ROUTE",
+          changeRoute: "Change",
+          stepBusType: "2. BUS TYPE (REQUIRED)",
+          stepReportType: "3. REPORT TYPE",
+          stepStop: "4. STOP",
+          stepArrival: "5. ARRIVAL STATUS (TAP ONE)",
+          stepOccupancy: "5. OCCUPANCY LEVEL (TAP ONE)",
+          stepFareTrip: "4. ORIGIN & DESTINATION",
+          stepFareAmount: "5. FARE CLASS & AMOUNT (PHP)",
+          favRoutes: "FAVORITE ROUTES",
+          favStops: "FAVORITE STOPS",
+          privacyLegal: "PRIVACY & LEGAL",
+          continueGoogle: "Continue with Google",
+          signOut: "Sign out",
+          deleteMyAccount: "Delete my account"
+        },
+        fil: {
+          routes: "Mga Ruta", saved: "Naka-save", account: "Account",
+          searchPlaceholder: "Maghanap ng ruta o hintuan...",
+          pilotRoutes: "MGA RUTA SA CORRIDOR",
+          live: "Live", schedules: "Iskedyul", fares: "Pamasahe",
+          weekday: "Lunes\u2013Biy", saturday: "Sabado", sundayHoliday: "Lin / Piy",
+          report: "+ Mag-ulat", submitTitle: "Magpadala ng ulat",
+          sendReport: "Ipadala ang ulat", stillTrue: "Totoo pa", wrong: "Mali", flag: "I-flag",
+          signInTitle: "Mag-sign in at privacy",
+          languageTitle: "Wika (Mga label ng UI)",
+          consentHeading: "Abiso sa privacy (v2026-11-30)",
+          consentIntro: "Kailangan nang isang beses bago makapag-ulat:",
+          consentBullet1: "Isang beses lang tinitingnan ang lokasyon sa pagpapadala (~300 m). Hindi ito sine-save.",
+          consentBullet2: "Bus at hintuan lang ang makikita sa ulat \u2014 hindi ang pangalan mo.",
+          consentBullet3: "Sa memorya lang nakalagay ang session token (hindi sa storage).",
+          consentBullet4: "Binubura ang ulat pagkatapos ng 90 araw; maaari mong burahin ang account anumang oras.",
+          acceptContinue: "Tanggapin at Magpatuloy",
+          checkingLocation: "Tinitingnan ang lokasyon (~300 m)...",
+          sending: "Ipinapadala...",
+          retryLocation: "Subukan muli ang lokasyon",
+          retryNow: "Subukan muli",
+          submitStopList: "Ipadala gamit ang listahan ng hintuan",
+          cancel: "Kanselahin",
+          errTooFar: "Mukhang lagpas 300 m ka mula sa mga hintuan ng rutang ito. Lumapit para subukan muli, o kanselahin.",
+          errPoorGps: "Walang lokasyon o mababa ang katumpakan (> 50 m). Subukan muli o ipadala gamit ang napiling hintuan.",
+          errSuspended: "Nasuspinde ang iyong account. Maaari ka pa ring tumingin ng mga ruta.",
+          errDeletionPending: "Nakatakdang burahin ang iyong account. Naka-disable ang pag-uulat.",
+          errUnauthenticated: "Mag-sign in muna para magpadala ng ulat o tumugon.",
+          errUnavailable: "Pansamantalang hindi magamit ang serbisyo. Subukan muli mamaya.",
+          errConflictResponse: "Nakatugon ka na sa ulat na ito.",
+          errConflictFavorite: "Nasa Naka-save na ang rutang ito o hintuan.",
+          errConflictAccount: "Naka-link na o ina-update ang account na ito. Subukan muli.",
+          deleteDialogTitle: "Burahin ang iyong account?",
+          deleteDialogBody: "Nakatakdang burahin ang iyong account at personal na datos sa loob ng 30 araw. Agad na madi-disable ang pag-uulat.",
+          deleteConfirm: "Burahin ang account",
+          autoUpdates: "Kusang nagre-refresh kada 45 s",
+          stepRoute: "1. RUTA",
+          changeRoute: "Palitan",
+          stepBusType: "2. URI NG BUS (KAILANGAN)",
+          stepReportType: "3. URI NG ULAT",
+          stepStop: "4. HINTUAN",
+          stepArrival: "5. ESTADO NG PAGDATING (PUMILI NG ISA)",
+          stepOccupancy: "5. LAMAN NG BUS (PUMILI NG ISA)",
+          stepFareTrip: "4. PINAGMULAN AT PATUTUNGUHAN",
+          stepFareAmount: "5. URI NG PAMASAHE AT HALAGA (PHP)",
+          favRoutes: "MGA PABORITONG RUTA",
+          favStops: "MGA PABORITONG HINTUAN",
+          privacyLegal: "PRIVACY AT LEGAL",
+          continueGoogle: "Magpatuloy gamit ang Google",
+          signOut: "Mag-sign out",
+          deleteMyAccount: "Burahin ang aking account"
+        },
+        ceb: {
+          routes: "Mga Ruta", saved: "Gi-save", account: "Account",
+          searchPlaceholder: "Pangita og ruta o hunonganan...",
+          pilotRoutes: "MGA RUTA SA CORRIDOR",
+          live: "Live", schedules: "Eskedyul", fares: "Plete",
+          weekday: "Lun\u2013Biy", saturday: "Sabado", sundayHoliday: "Dom / Pis",
+          report: "+ I-report", submitTitle: "Ipadala ang report",
+          sendReport: "Ipadala ang report", stillTrue: "Tinuod pa", wrong: "Sayop", flag: "I-flag",
+          signInTitle: "Pag-sign in ug privacy",
+          languageTitle: "Pinulongan (Mga label sa UI)",
+          consentHeading: "Pahibalo sa privacy (v2026-11-30)",
+          consentIntro: "Kinahanglan kausa sa dili pa makapadala og report:",
+          consentBullet1: "Kausa ra basahon ang lokasyon inig padala (~300 m). Dili kini i-save.",
+          consentBullet2: "Bus ug hunonganan ra ang makita sa report \u2014 dili ang imong ngalan.",
+          consentBullet3: "Sa memory ra ang session token (dili isulat sa storage).",
+          consentBullet4: "Papason ang report human sa 90 ka adlaw; pwede nimo papason ang account bisan kanus-a.",
+          acceptContinue: "Dawata ug Padayon",
+          checkingLocation: "Gisusi ang lokasyon (~300 m)...",
+          sending: "Gipadala...",
+          retryLocation: "Sulayi pag-usab ang lokasyon",
+          retryNow: "Sulayi pag-usab",
+          submitStopList: "Ipadala gamit ang listahan sa hunonganan",
+          cancel: "Kanselahon",
+          errTooFar: "Morag lapas ka sa 300 m gikan sa mga hunonganan sa ruta. Duol aron mosulay pag-usab, o kanselahon.",
+          errPoorGps: "Walay lokasyon o dili tukma (> 50 m). Sulayi pag-usab o ipadala gamit ang gipiling hunonganan.",
+          errSuspended: "Gisuspinde ang imong account. Makatan-aw gihapon ka sa mga ruta.",
+          errDeletionPending: "Nakatakda nang papason ang imong account. Gi-disable ang pag-report.",
+          errUnauthenticated: "Pag-sign in una aron makapadala og report o makatubag.",
+          errUnavailable: "Temporaryong dili magamit ang serbisyo. Sulayi pag-usab taud-taod.",
+          errConflictResponse: "Nakatubag ka na niining report.",
+          errConflictFavorite: "Naa na kini nga ruta o hunonganan sa imong Gi-save.",
+          errConflictAccount: "Na-link na o gi-update kini nga account. Sulayi pag-usab.",
+          deleteDialogTitle: "Papason ang imong account?",
+          deleteDialogBody: "Nakatakdang papason ang imong account ug personal nga datos sulod sa 30 ka adlaw. Gi-disable dayon ang pag-report.",
+          deleteConfirm: "Papason ang account",
+          autoUpdates: "Awtomatikong mag-refresh kada 45 s",
+          stepRoute: "1. RUTA",
+          changeRoute: "Ilisi",
+          stepBusType: "2. KLASE SA BUS (KINAHANGLAN)",
+          stepReportType: "3. KLASE SA REPORT",
+          stepStop: "4. HUNONGANAN",
+          stepArrival: "5. PAG-ABOT SA BUS (PILI OG USA)",
+          stepOccupancy: "5. KAHIMTANG SA LINGKORANAN (PILI OG USA)",
+          stepFareTrip: "4. GIKAN UG PADULONG",
+          stepFareAmount: "5. KLASE SA PLETE UG KANTIDAD (PHP)",
+          favRoutes: "PABORITONG MGA RUTA",
+          favStops: "PABORITONG MGA HUNONGANAN",
+          privacyLegal: "PRIVACY UG LEGAL",
+          continueGoogle: "Padayon gamit ang Google",
+          signOut: "Pag-sign out",
+          deleteMyAccount: "Papasa ang akong account"
+        }
+      };
+
+      const ROUTES = [
+        {
+          id: "ob-01",
+          code: "OB-01",
+          name: "Ormoc \u2192 Baybay",
+          subtitle: "Ormoc Terminal via Albuera to Baybay Terminal",
+          stops: ["1. Ormoc City Terminal", "2. Ipil Junction", "3. Albuera Public Market", "4. Damulaan", "5. Baybay City Terminal"],
+          badge: "Verified",
+          badgeClass: "verified",
+          summary: "Arrived now \u2022 Ordinary \u2022 3 min ago"
+        },
+        {
+          id: "bo-01",
+          code: "BO-01",
+          name: "Baybay \u2192 Ormoc",
+          subtitle: "Baybay Terminal via Albuera to Ormoc Terminal",
+          stops: ["1. Baybay City Terminal", "2. Damulaan", "3. Albuera Public Market", "4. Ipil Junction", "5. Ormoc City Terminal"],
+          badge: "Unconfirmed",
+          badgeClass: "unconfirmed",
+          summary: "Seats available \u2022 Aircon \u2022 9 min ago"
+        }
+      ];
+
+      const state = {
+        screen: "S1",
+        selectedRouteId: "ob-01",
+        detailTab: "live",
+        scheduleDay: "weekday",
+        search: "",
+        auth: "signed_in",
+        accountStatus: "active",
+        network: "online",
+        gps: "ok",
+        theme: "light",
+        lang: "en",
+        showDeleteDialog: false,
+        favorites: { routes: ["ob-01"], stops: ["Albuera Public Market"] },
+        liveResponded: {},
+        report: {
+          busType: "Ordinary",
+          type: "arrival",
+          stop: "1. Ormoc City Terminal",
+          arrival: "Arrived now",
+          occupancy: "Seats available",
+          fareOrigin: "1. Ormoc City Terminal",
+          fareDest: "5. Baybay City Terminal",
+          fareClass: "Regular",
+          fareAmount: "95.00",
+          sendState: "ready",
+          sendProblem: null,
+          queuedAt: null,
+          sendMessage: "Ready \u2022 Location check runs once when sending (~300 m).",
+          startedAt: null
+        }
+      };
+
+      let timerHandle = null;
+
+      function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key]; }
+
+      function isRestricted() {
+        return state.auth !== "guest" && state.accountStatus !== "active";
+      }
+
+      function restrictedErrorMessage() {
+        return state.accountStatus === "suspended" ? t("errSuspended") : t("errDeletionPending");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2800);
+      }
+
+      function startTimer() {
+        stopTimer();
+        const pill = document.getElementById("report-timer");
+        timerHandle = setInterval(() => {
+          if (!state.report.startedAt || !pill) return;
+          const sec = ((Date.now() - state.report.startedAt) / 1000).toFixed(1);
+          pill.textContent = "Report elapsed: " + sec + " s (target <= 15 s)";
+        }, 200);
+      }
+
+      function stopTimer() {
+        if (timerHandle) clearInterval(timerHandle);
+        timerHandle = null;
+      }
+
+      function getRoute() {
+        return ROUTES.find(r => r.id === state.selectedRouteId) || ROUTES[0];
+      }
+
+      function resetReportStatus() {
+        state.report.sendState = "ready";
+        state.report.sendProblem = null;
+        state.report.queuedAt = null;
+        state.report.sendMessage = "Ready \u2022 Location check runs once when sending (~300 m).";
+      }
+
+      function go(screen) {
+        if (screen === "S3") {
+          if (state.auth !== "signed_in") {
+            showToast(state.auth === "guest" ? t("errUnauthenticated") : t("consentIntro"));
+            state.screen = "S5";
+            stopTimer();
+            render();
+            return;
+          }
+          if (isRestricted()) {
+            showToast(restrictedErrorMessage());
+            return;
+          }
+        }
+        forceScreen(screen);
+      }
+
+      function forceScreen(id) {
+        if (SCREENS.indexOf(id) === -1) return;
+        state.screen = id;
+        state.showDeleteDialog = false;
+        if (id === "S3") {
+          state.report.startedAt = Date.now();
+          resetReportStatus();
+          startTimer();
+        } else {
+          stopTimer();
+        }
+        render();
+      }
+
+      function renderStatusBar() {
+        const net = state.network === "offline" ? "No signal" : "3G";
+        return `
+          <div class="status-bar">
+            <span>9:41</span>
+            <span class="right">${net} &nbsp; 86%</span>
+          </div>
+          ${state.network === "offline" ? '<div class="offline-bar">Offline \u2014 showing cached data (Last updated 1 min ago)</div>' : ""}
+        `;
+      }
+
+      function renderBottomNav(active) {
+        return `
+          <nav class="bottom-nav">
+            <button type="button" class="nav-item ${active === 'S1' ? 'active' : ''}" data-action="go" data-arg="S1">
+              <span class="nav-pill">\u25cf</span>
+              <span>${t('routes')}</span>
+            </button>
+            <button type="button" class="nav-item ${active === 'S4' ? 'active' : ''}" data-action="go" data-arg="S4">
+              <span class="nav-pill">${active === 'S4' ? '\u2605' : '\u2606'}</span>
+              <span>${t('saved')}</span>
+            </button>
+            <button type="button" class="nav-item ${active === 'S6' ? 'active' : ''}" data-action="go" data-arg="S6">
+              <span class="nav-pill">${active === 'S6' ? '\u25cf' : '\u25cb'}</span>
+              <span>${t('account')}</span>
+            </button>
+          </nav>
+        `;
+      }
+
+      function renderS1() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = ROUTES.filter(r =>
+          r.name.toLowerCase().includes(q) ||
+          r.code.toLowerCase().includes(q) ||
+          r.subtitle.toLowerCase().includes(q) ||
+          r.stops.some(s => s.toLowerCase().includes(q))
+        );
+        return `
+          ${renderStatusBar()}
+          <header class="top-bar">
+            <div class="top-bar-left">
+              <div class="brand-mark">S</div>
+              <h2 class="top-title">Sentri</h2>
+            </div>
+            <span class="pill">Ormoc\u2013Baybay</span>
+          </header>
+          <main class="screen-body">
+            <input class="input" id="search-input" type="search" value="${escapeHtml(state.search)}" placeholder="${t('searchPlaceholder')}" />
+            <div class="section-label">${t('pilotRoutes')}</div>
+            ${filtered.length === 0 ? `
+              <div class="card">
+                <div class="card-title">No matching routes</div>
+                <p class="muted">Try searching "Ormoc", "Baybay", or "Albuera".</p>
+              </div>
+            ` : filtered.map(r => `
+              <div class="card clickable" data-action="openRoute" data-arg="${r.id}">
+                <div class="row-between">
+                  <span class="badge verified">${r.code}</span>
+                  <span class="muted">${r.stops.length} stops</span>
+                </div>
+                <div class="card-title">${r.name}</div>
+                <p class="muted">${r.subtitle}</p>
+                <div class="divider"></div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="badge ${r.badgeClass}">${r.badge}</span>
+                  <span class="muted" style="font-size:12px;">${r.summary}</span>
+                </div>
+              </div>
+            `).join("")}
+
+            <div class="card">
+              <div style="font-size:13px;font-weight:700;margin-bottom:2px;">Saved on device for low signal</div>
+              <p class="muted" style="font-size:12px;">Last updated 1 min ago \u2022 Schedules work offline</p>
+            </div>
+
+            ${state.auth === "guest" ? `
+              <div class="card brand-accent clickable" data-action="go" data-arg="S5">
+                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">No login needed to browse</div>
+                <p class="muted" style="font-size:12px;color:var(--color-text);">Sign in with Google anytime to report bus arrivals, occupancy, or fares and save favorites.</p>
+              </div>
+            ` : ""}
+          </main>
+          ${renderBottomNav('S1')}
+        `;
+      }
+
+      function renderS2() {
+        const route = getRoute();
+        const isFav = state.favorites.routes.includes(route.id);
+        const restricted = isRestricted();
+        const disabledAttr = restricted ? "disabled" : "";
+        let tabContent = "";
+
+        if (state.detailTab === "live") {
+          const respArrival = state.liveResponded.stop1_arrival;
+          const respOcc = state.liveResponded.stop1_occupancy;
+          const resp2 = state.liveResponded.stop2_occupancy;
+          tabContent = `
+            <div class="row-between" style="margin-bottom:10px;">
+              <span class="muted" style="font-size:12px;">${t('autoUpdates')}</span>
+              <span class="muted" style="font-size:12px;">Updated 1 min ago</span>
+            </div>
+
+            ${restricted ? `
+              <div class="card alert" style="padding:10px 12px;">
+                <div style="font-size:12px;font-weight:700;">${escapeHtml(restrictedErrorMessage())}</div>
+              </div>
+            ` : ""}
+
+            <!-- One card & dedicated response row per report: Arrival -->
+            <div class="card">
+              <div class="row-between">
+                <strong style="font-size:15px;">${route.stops[0]}</strong>
+                <span class="badge verified">Verified</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin:6px 0 10px;flex-wrap:wrap;">
+                <span class="badge neutral">Ordinary</span>
+                <span class="muted" style="font-size:12px;">High confidence (3) \u2022 3 min ago</span>
+              </div>
+              <div class="value-tile">
+                <span class="k">Arrival</span>
+                <span class="v">Arrived now</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1.2fr 1fr 0.8fr;gap:8px;">
+                <button type="button" class="btn ${respArrival === 'confirm' ? 'btn-selected' : 'btn-outline-brand'}" data-action="respondLive" data-arg="stop1_arrival" data-arg2="confirm" ${disabledAttr}>${t('stillTrue')}</button>
+                <button type="button" class="btn ${respArrival === 'dispute' ? 'btn-soft-selected' : ''}" data-action="respondLive" data-arg="stop1_arrival" data-arg2="dispute" ${disabledAttr}>${t('wrong')}</button>
+                <button type="button" class="btn ${respArrival === 'flag' ? 'btn-soft-selected' : ''}" data-action="respondLive" data-arg="stop1_arrival" data-arg2="flag" ${disabledAttr}>${t('flag')}</button>
+              </div>
+            </div>
+
+            <!-- Separate card & dedicated response row for Occupancy -->
+            <div class="card">
+              <div class="row-between">
+                <strong style="font-size:15px;">${route.stops[0]}</strong>
+                <span class="badge verified">Verified</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin:6px 0 10px;flex-wrap:wrap;">
+                <span class="badge neutral">Ordinary</span>
+                <span class="muted" style="font-size:12px;">High confidence (3) \u2022 3 min ago</span>
+              </div>
+              <div class="value-tile">
+                <span class="k">Occupancy</span>
+                <span class="v">Seats available</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1.2fr 1fr 0.8fr;gap:8px;">
+                <button type="button" class="btn ${respOcc === 'confirm' ? 'btn-selected' : 'btn-outline-brand'}" data-action="respondLive" data-arg="stop1_occupancy" data-arg2="confirm" ${disabledAttr}>${t('stillTrue')}</button>
+                <button type="button" class="btn ${respOcc === 'dispute' ? 'btn-soft-selected' : ''}" data-action="respondLive" data-arg="stop1_occupancy" data-arg2="dispute" ${disabledAttr}>${t('wrong')}</button>
+                <button type="button" class="btn ${respOcc === 'flag' ? 'btn-soft-selected' : ''}" data-action="respondLive" data-arg="stop1_occupancy" data-arg2="flag" ${disabledAttr}>${t('flag')}</button>
+              </div>
+            </div>
+
+            <!-- Half-window Still true? card -->
+            <div class="card">
+              <div class="row-between">
+                <strong style="font-size:15px;">${route.stops[2]}</strong>
+                <span class="badge ${resp2 === 'confirm' ? 'verified' : 'unconfirmed'}">${resp2 === 'confirm' ? 'Verified' : 'Unconfirmed'}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin:6px 0 8px;flex-wrap:wrap;">
+                <span class="badge neutral">Air-conditioned</span>
+                <span class="muted" style="font-size:12px;">${resp2 === 'confirm' ? 'Medium (2)' : 'Low (1)'} \u2022 10 min ago</span>
+              </div>
+              <div style="font-size:15px;font-weight:700;">Occupancy: Standing room only</div>
+              <div class="prompt-box">
+                <div class="title">Still true? Reported 10 min ago</div>
+                <div class="grid-2">
+                  <button type="button" class="btn btn-primary" data-action="respondLive" data-arg="stop2_occupancy" data-arg2="confirm" ${disabledAttr}>Yes, still true</button>
+                  <button type="button" class="btn" data-action="respondLive" data-arg="stop2_occupancy" data-arg2="dispute" ${disabledAttr}>No, wrong</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="row-between">
+                <strong style="font-size:15px;">${route.stops[4]}</strong>
+                <span class="badge stale">Stale</span>
+              </div>
+              <p class="muted" style="margin:8px 0 4px;color:var(--color-text);">No fresh live report. Showing schedule fallback:</p>
+              <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Next departure: 10:30 AM (Ordinary)</div>
+              <p class="muted" style="font-size:12px;">Baseline schedule \u2022 Updated Nov 28</p>
+            </div>
+          `;
+        } else if (state.detailTab === "schedules") {
+          tabContent = `
+            <div class="grid-3" style="margin-bottom:12px;">
+              <button type="button" class="btn btn-sm ${state.scheduleDay === 'weekday' ? 'btn-selected' : ''}" data-action="setDay" data-arg="weekday">${t('weekday')}</button>
+              <button type="button" class="btn btn-sm ${state.scheduleDay === 'saturday' ? 'btn-selected' : ''}" data-action="setDay" data-arg="saturday">${t('saturday')}</button>
+              <button type="button" class="btn btn-sm ${state.scheduleDay === 'sunday' ? 'btn-selected' : ''}" data-action="setDay" data-arg="sunday">${t('sundayHoliday')}</button>
+            </div>
+            <div class="card">
+              <div class="row-between" style="margin-bottom:8px;">
+                <strong>${route.stops[0]}</strong>
+                <span class="badge neutral">Ordinary</span>
+              </div>
+              <p class="muted">05:30 AM \u2022 06:30 AM \u2022 08:00 AM \u2022 10:30 AM \u2022 01:00 PM \u2022 03:30 PM</p>
+              <div class="divider"></div>
+              <div class="row-between" style="margin-bottom:8px;">
+                <strong>${route.stops[0]}</strong>
+                <span class="badge neutral">Air-conditioned</span>
+              </div>
+              <p class="muted">06:00 AM \u2022 09:00 AM \u2022 12:00 PM \u2022 03:00 PM \u2022 05:30 PM</p>
+              <p class="muted" style="font-size:12px;margin-top:10px;">Baseline schedule \u2022 Updated Nov 28</p>
+            </div>
+          `;
+        } else {
+          tabContent = `
+            <div class="card">
+              <div class="row-between" style="margin-bottom:8px;">
+                <strong>Ordinary Bus Fares</strong>
+                <span class="badge verified">Baseline</span>
+              </div>
+              <div class="list-row">
+                <div><div style="font-size:14px;font-weight:700;">Ormoc \u2192 Albuera</div><div class="muted" style="font-size:12px;">Student / Senior / PWD: \u20b124.00</div></div>
+                <strong>\u20b130.00</strong>
+              </div>
+              <div class="list-row">
+                <div><div style="font-size:14px;font-weight:700;">Ormoc \u2192 Baybay</div><div class="muted" style="font-size:12px;">Student / Senior / PWD: \u20b176.00</div></div>
+                <strong>\u20b195.00</strong>
+              </div>
+            </div>
+            <div class="card">
+              <div class="row-between" style="margin-bottom:8px;">
+                <strong>Air-conditioned Fares</strong>
+                <span class="badge verified">Verified</span>
+              </div>
+              <div class="list-row">
+                <div><div style="font-size:14px;font-weight:700;">Ormoc \u2192 Baybay</div><div class="muted" style="font-size:12px;">Student / Senior / PWD: \u20b1104.00</div></div>
+                <strong>\u20b1130.00</strong>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          ${renderStatusBar()}
+          <header class="top-bar">
+            <div class="top-bar-left">
+              <button type="button" class="icon-btn plain" data-action="go" data-arg="S1" aria-label="Back">\u2190</button>
+              <div style="min-width:0;">
+                <h2 class="top-title" style="font-size:15px;">${route.name}</h2>
+                <span class="top-sub">${route.code} \u2022 ${route.stops.length} stops</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+              <button type="button" class="icon-btn ${isFav ? 'fav-active' : ''}" data-action="toggleFavRoute" data-arg="${route.id}" aria-label="Favorite" ${disabledAttr}>${isFav ? '\u2605' : '\u2606'}</button>
+              <button type="button" class="btn btn-sm btn-primary" data-action="go" data-arg="S3" ${disabledAttr}>${t('report')}</button>
+            </div>
+          </header>
+          <div class="tabs">
+            <button type="button" class="tab-btn ${state.detailTab === 'live' ? 'active' : ''}" data-action="setDetailTab" data-arg="live">${t('live')}</button>
+            <button type="button" class="tab-btn ${state.detailTab === 'schedules' ? 'active' : ''}" data-action="setDetailTab" data-arg="schedules">${t('schedules')}</button>
+            <button type="button" class="tab-btn ${state.detailTab === 'fares' ? 'active' : ''}" data-action="setDetailTab" data-arg="fares">${t('fares')}</button>
+          </div>
+          <main class="screen-body">${tabContent}</main>
+        `;
+      }
+
+      function renderS3StatusBanner() {
+        const r = state.report;
+        let cardClass = "brand-accent";
+        if (r.sendState === "queued") cardClass = "notice";
+        if (r.sendState === "error") cardClass = "alert";
+
+        let actionsHtml = "";
+        if (r.sendState === "queued") {
+          actionsHtml = `
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" data-action="retryQueued">${t('retryNow')}</button>
+              <button type="button" class="btn btn-sm" data-action="cancelReport">${t('cancel')}</button>
+            </div>
+          `;
+        } else if (r.sendState === "error" && r.sendProblem === "too_far") {
+          /* TOO_FAR (> ~300 m) NEVER offers stop-list fallback — only Retry location or Cancel */
+          actionsHtml = `
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" data-action="submitReport" data-arg="false">${t('retryLocation')}</button>
+              <button type="button" class="btn btn-sm" data-action="cancelReport">${t('cancel')}</button>
+            </div>
+          `;
+        } else if (r.sendState === "error" && r.sendProblem === "poor_gps") {
+          /* Stop-list fallback is ONLY offered when GPS is off, denied, or unusable (> 50 m) */
+          actionsHtml = `
+            <div class="stack-8" style="margin-top:10px;">
+              <button type="button" class="btn btn-sm btn-primary btn-block" data-action="submitReport" data-arg="false">${t('retryLocation')}</button>
+              <button type="button" class="btn btn-sm btn-block" data-action="submitReport" data-arg="true">${t('submitStopList')}</button>
+            </div>
+          `;
+        } else if (r.sendState === "error") {
+          actionsHtml = `
+            <div style="margin-top:10px;">
+              <button type="button" class="btn btn-sm" data-action="cancelReport">${t('cancel')}</button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="card ${cardClass}" style="padding:12px 14px;margin-bottom:12px;" role="status" aria-live="polite">
+            <div style="font-size:12px;font-weight:700;">${escapeHtml(r.sendMessage)}</div>
+            ${actionsHtml}
+          </div>
+        `;
+      }
+
+      function renderS3() {
+        const route = getRoute();
+        const r = state.report;
+        const busy = r.sendState === "checking_location" || r.sendState === "sending";
+        let typeBody = "";
+
+        if (r.type === "arrival") {
+          typeBody = `
+            <div class="section-label">${t('stepStop')}</div>
+            <select class="select" data-change="reportField" data-arg="stop">
+              ${route.stops.map(s => `<option value="${escapeHtml(s)}" ${r.stop === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join("")}
+            </select>
+            <div class="section-label">${t('stepArrival')}</div>
+            <div class="stack-8">
+              ${["Arrived now", "Delayed", "Not coming"].map(v => `
+                <button type="button" class="btn btn-block ${r.arrival === v ? 'btn-selected' : ''}" data-action="setReportField" data-arg="arrival" data-arg2="${v}">${v}</button>
+              `).join("")}
+            </div>
+          `;
+        } else if (r.type === "occupancy") {
+          typeBody = `
+            <div class="section-label">${t('stepStop')}</div>
+            <select class="select" data-change="reportField" data-arg="stop">
+              ${route.stops.map(s => `<option value="${escapeHtml(s)}" ${r.stop === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join("")}
+            </select>
+            <div class="section-label">${t('stepOccupancy')}</div>
+            <div class="stack-8">
+              ${["Seats available", "Standing room only", "Full"].map(v => `
+                <button type="button" class="btn btn-block ${r.occupancy === v ? 'btn-selected' : ''}" data-action="setReportField" data-arg="occupancy" data-arg2="${v}">${v}</button>
+              `).join("")}
+            </div>
+          `;
+        } else {
+          typeBody = `
+            <div class="section-label">${t('stepFareTrip')}</div>
+            <div class="stack-8">
+              <select class="select" data-change="reportField" data-arg="fareOrigin">
+                ${route.stops.map(s => `<option value="${escapeHtml(s)}" ${r.fareOrigin === s ? 'selected' : ''}>From: ${escapeHtml(s)}</option>`).join("")}
+              </select>
+              <select class="select" data-change="reportField" data-arg="fareDest">
+                ${route.stops.map(s => `<option value="${escapeHtml(s)}" ${r.fareDest === s ? 'selected' : ''}>To: ${escapeHtml(s)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="section-label">${t('stepFareAmount')}</div>
+            <div class="grid-2" style="margin-bottom:8px;">
+              ${["Regular", "Discounted"].map(c => `
+                <button type="button" class="btn ${r.fareClass === c ? 'btn-selected' : ''}" data-action="setReportField" data-arg="fareClass" data-arg2="${c}">${c}</button>
+              `).join("")}
+            </div>
+            <input class="input" id="fare-amount-input" type="number" step="0.50" value="${escapeHtml(r.fareAmount)}" placeholder="Amount (e.g. 95.00)" />
+          `;
+        }
+
+        const primaryLabel = r.sendState === "checking_location"
+          ? t("checkingLocation")
+          : r.sendState === "sending"
+            ? t("sending")
+            : t("sendReport");
+
+        return `
+          ${renderStatusBar()}
+          <header class="top-bar">
+            <div class="top-bar-left">
+              <button type="button" class="icon-btn plain" data-action="go" data-arg="S2" aria-label="Close">\u2715</button>
+              <h2 class="top-title">${t('submitTitle')}</h2>
+            </div>
+            <span class="pill">Quick tap</span>
+          </header>
+          <main class="screen-body">
+            <!-- SendStatusBanner placed above the fold at the top of S3 -->
+            ${renderS3StatusBanner()}
+
+            <div class="section-label">${t('stepRoute')}</div>
+            <div class="card" style="padding:8px 12px;margin-bottom:8px;">
+              <div class="row-between">
+                <strong style="font-size:15px;">${route.name} (${route.code})</strong>
+                <button type="button" class="btn btn-sm" data-action="swapReportRoute">${t('changeRoute')}</button>
+              </div>
+            </div>
+
+            <div class="section-label">${t('stepBusType')}</div>
+            <div class="grid-2">
+              ${["Ordinary", "Air-conditioned"].map(bt => `
+                <button type="button" class="btn ${r.busType === bt ? 'btn-selected' : ''}" data-action="setReportField" data-arg="busType" data-arg2="${bt}">${bt}</button>
+              `).join("")}
+            </div>
+
+            <div class="section-label">${t('stepReportType')}</div>
+            <div class="grid-3">
+              ${[["arrival","Arrival"],["occupancy","Occupancy"],["fare","Fare"]].map(([id,lbl]) => `
+                <button type="button" class="btn ${r.type === id ? 'btn-soft-selected' : ''}" data-action="setReportField" data-arg="type" data-arg2="${id}">${lbl}</button>
+              `).join("")}
+            </div>
+
+            ${typeBody}
+
+            <div class="card" style="margin-top:12px;padding:10px 12px;">
+              <div style="font-size:12px;font-weight:700;">Location check runs once on submit (~300 m)</div>
+              <p class="muted" style="font-size:11px;">Coordinates are never stored. Stop list fallback applies only if GPS is off or unavailable.</p>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" style="min-height:52px;font-size:16px;" data-action="submitReport" data-arg="false" ${busy ? 'disabled' : ''}>
+              ${primaryLabel}
+            </button>
+          </main>
+        `;
+      }
+
+      function renderS4() {
+        const restricted = isRestricted();
+        const disabledAttr = restricted ? "disabled" : "";
+        const guestBlock = `
+          <div class="card brand-accent">
+            <div class="card-title">Save your daily routes</div>
+            <p class="muted" style="margin-bottom:12px;color:var(--color-text);">Sign in with Google to save favorite routes and stops for 1-tap access.</p>
+            <button type="button" class="btn btn-primary btn-block" data-action="go" data-arg="S5">Continue with Google</button>
+          </div>
+        `;
+
+        const favRoutes = ROUTES.filter(r => state.favorites.routes.includes(r.id));
+        const signedBlock = `
+          <div class="section-label">${t('favRoutes')}</div>
+          ${favRoutes.length === 0 ? '<div class="card"><p class="muted">No favorite routes yet. Tap \u2605 on any route.</p></div>' :
+            favRoutes.map(r => `
+              <div class="card">
+                <div class="row-between">
+                  <div style="cursor:pointer;" data-action="openRoute" data-arg="${r.id}">
+                    <div style="font-size:16px;font-weight:700;">${r.name}</div>
+                    <div class="muted" style="font-size:13px;">${r.code} \u2022 ${r.summary}</div>
+                  </div>
+                  <button type="button" class="icon-btn fav-active" data-action="toggleFavRoute" data-arg="${r.id}" aria-label="Remove favorite" ${disabledAttr}>\u2605</button>
+                </div>
+              </div>
+            `).join("")
+          }
+          <div class="section-label">${t('favStops')}</div>
+          ${state.favorites.stops.length === 0 ? '<div class="card"><p class="muted">No favorite stops saved.</p></div>' :
+            state.favorites.stops.map(stop => `
+              <div class="card">
+                <div class="row-between">
+                  <div style="cursor:pointer;" data-action="openRoute" data-arg="ob-01">
+                    <div style="font-size:16px;font-weight:700;">${escapeHtml(stop)}</div>
+                    <div class="muted" style="font-size:13px;">Ormoc \u2192 Baybay \u2022 Standing room only</div>
+                  </div>
+                  <button type="button" class="icon-btn fav-active" data-action="removeFavStop" data-arg="${escapeHtml(stop)}" aria-label="Remove favorite stop" ${disabledAttr}>\u2605</button>
+                </div>
+              </div>
+            `).join("")
+          }
+          <div class="card">
+            <div style="font-size:13px;font-weight:700;margin-bottom:2px;">Offline-safe favorites</div>
+            <p class="muted" style="font-size:12px;">Edits made offline sync automatically without duplicates.</p>
+          </div>
+        `;
+
+        return `
+          ${renderStatusBar()}
+          <header class="top-bar">
+            <h2 class="top-title">${t('saved')}</h2>
+            <span class="pill">${state.network === 'offline' ? 'Queued sync' : 'Synced'}</span>
+          </header>
+          <main class="screen-body">
+            ${state.auth === "guest" ? guestBlock : signedBlock}
+          </main>
+          ${renderBottomNav('S4')}
+        `;
+      }
+
+      function renderS5() {
+        return `
+          ${renderStatusBar()}
+          <header class="top-bar">
+            <div class="top-bar-left">
+              <button type="button" class="icon-btn plain" data-action="go" data-arg="S1" aria-label="Back">\u2190</button>
+              <h2 class="top-title">${t('signInTitle')}</h2>
+            </div>
+          </header>
+          <main class="screen-body">
+            <div class="brand-mark" style="width:48px;height:48px;border-radius:12px;font-size:20px;margin-bottom:12px;">S</div>
+            <h3 style="margin:0 0 6px;font-size:22px;">Contribute to Sentri</h3>
+            <p class="muted" style="margin-bottom:16px;">Sign in with Google to submit reports, confirm live updates, and save your favorite routes and stops.</p>
+
+            <button type="button" class="btn btn-block" style="border-color:var(--color-text);margin-bottom:16px;" data-action="mockGoogleSignIn">
+              <strong>G</strong> &nbsp; Continue with Google
+            </button>
+
+            <div class="card">
+              <div style="font-size:16px;font-weight:700;margin-bottom:4px;">${t('consentHeading')}</div>
+              <p class="muted" style="margin-bottom:10px;">${t('consentIntro')}</p>
+              <ul style="padding-left:18px;margin:0 0 8px;font-size:13px;line-height:1.5;">
+                <li>${t('consentBullet1')}</li>
+                <li>${t('consentBullet2')}</li>
+                <li>${t('consentBullet3')}</li>
+                <li>${t('consentBullet4')}</li>
+              </ul>
+              <button type="button" class="btn btn-sm btn-link" style="margin-bottom:8px;" data-action="toast" data-arg="Opens web Privacy Policy page">Read full Privacy Policy \u2192</button>
+              <button type="button" class="btn btn-primary btn-block" data-action="acceptConsent">${t('acceptContinue')}</button>
+            </div>
+            <p class="muted" style="text-align:center;font-size:12px;">You can still browse all routes as a Guest without signing in.</p>
+          </main>
+        `;
+      }
+
+      function renderS6() {
+        let statusBanner = "";
+        if (state.auth !== "guest" && state.accountStatus === "suspended") {
+          statusBanner = `
+            <div class="card alert">
+              <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Account suspended</div>
+              <p class="muted" style="color:var(--color-text);font-size:13px;">Reason: Three hidden reports in 30 days. You can still browse routes, or appeal at <strong>appeals@dasaka.example</strong>.</p>
+            </div>
+          `;
+        } else if (state.auth !== "guest" && state.accountStatus === "deletion") {
+          statusBanner = `
+            <div class="card notice">
+              <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Account deletion pending</div>
+              <p style="margin:0;font-size:13px;">Your account and personal data will be deleted within 30 days. Contributing is disabled.</p>
+            </div>
+          `;
+        }
+
+        const deleteDialog = state.showDeleteDialog ? `
+          <div class="modal-backdrop">
+            <dialog open class="modal-dialog" aria-labelledby="delete-dialog-title">
+              <h3 id="delete-dialog-title">${t('deleteDialogTitle')}</h3>
+              <p>${t('deleteDialogBody')}</p>
+              <div class="grid-2">
+                <button type="button" class="btn" data-action="closeDeleteDialog">${t('cancel')}</button>
+                <button type="button" class="btn btn-caution" data-action="confirmDeletion">${t('deleteConfirm')}</button>
+              </div>
+            </dialog>
+          </div>
+        ` : "";
+
+        return `
+          ${renderStatusBar()}
+          <header class="top-bar">
+            <h2 class="top-title">${t('account')}</h2>
+          </header>
+          <main class="screen-body">
+            ${statusBanner}
+            <div class="card">
+              ${state.auth === "guest" ? `
+                <div class="card-title" style="margin-top:0;">Browsing as Guest</div>
+                <p class="muted" style="margin-bottom:12px;">Sign in with Google to report live arrivals, occupancy, and fares.</p>
+                <button type="button" class="btn btn-primary btn-block" data-action="go" data-arg="S5">${t('continueGoogle')}</button>
+              ` : `
+                <div class="row-between">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="width:44px;height:44px;border-radius:22px;background:var(--color-bg);border:1px solid var(--color-brand);color:var(--color-brand);display:grid;place-items:center;font-weight:700;">JR</div>
+                    <div>
+                      <div style="font-size:16px;font-weight:700;">Juan Rider</div>
+                      <div class="muted" style="font-size:12px;">Contributor \u2022 Consent v2026-11-30</div>
+                    </div>
+                  </div>
+                  <span class="badge ${state.accountStatus === 'active' ? 'verified' : state.accountStatus === 'suspended' ? 'restricted' : 'unconfirmed'}">
+                    ${state.accountStatus === 'active' ? 'Active' : state.accountStatus === 'suspended' ? 'Suspended' : 'Pending'}
+                  </span>
+                </div>
+              `}
+            </div>
+
+            <div class="card">
+              <div style="font-size:14px;font-weight:700;margin-bottom:10px;">${t('languageTitle')}</div>
+              <div class="grid-3">
+                ${[["en","English"],["fil","Filipino"],["ceb","Bisaya"]].map(([code,label]) => `
+                  <button type="button" class="btn btn-sm ${state.lang === code ? 'btn-selected' : ''}" data-action="setLang" data-arg="${code}">${label}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-label">${t('privacyLegal')}</div>
+              ${["Privacy Policy","Terms of Use","Cookie Notice","Data Deletion Info"].map(item => `
+                <div class="list-row" data-action="toast" data-arg="Opens ${item}">
+                  <span>${item}</span><span class="muted">\u203a</span>
+                </div>
+              `).join("")}
+            </div>
+
+            ${state.auth !== "guest" ? `
+              <div class="stack-8">
+                <button type="button" class="btn btn-block" data-action="signOut">${t('signOut')}</button>
+                <button type="button" class="btn btn-caution btn-block" data-action="openDeleteDialog" ${state.accountStatus === 'deletion' ? 'disabled' : ''}>${t('deleteMyAccount')}</button>
+              </div>
+            ` : ""}
+          </main>
+          ${renderBottomNav('S6')}
+          ${deleteDialog}
+        `;
+      }
+
+      function syncInspectorUI() {
+        document.querySelectorAll("#jump-buttons [data-arg]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-arg") === state.screen);
+        });
+        document.getElementById("ctrl-theme").value = state.theme;
+        document.getElementById("ctrl-auth").value = state.auth;
+        document.getElementById("ctrl-status").value = state.accountStatus;
+        document.getElementById("ctrl-network").value = state.network;
+        document.getElementById("ctrl-gps").value = state.gps;
+      }
+
+      function render() {
+        document.getElementById("phone").setAttribute("data-theme", state.theme);
+        const map = { S1: renderS1, S2: renderS2, S3: renderS3, S4: renderS4, S5: renderS5, S6: renderS6 };
+        document.getElementById("phone-root").innerHTML = map[state.screen]();
+        syncInspectorUI();
+
+        const searchEl = document.getElementById("search-input");
+        if (searchEl) {
+          searchEl.addEventListener("input", e => {
+            state.search = e.target.value;
+            const pos = e.target.selectionStart;
+            render();
+            const next = document.getElementById("search-input");
+            if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+          });
+        }
+        const fareEl = document.getElementById("fare-amount-input");
+        if (fareEl) {
+          fareEl.addEventListener("input", e => { state.report.fareAmount = e.target.value; });
+        }
+      }
+
+      function finishSend(bypassGps, fromQueue) {
+        state.report.sendState = "sending";
+        state.report.sendProblem = null;
+        state.report.sendMessage = fromQueue
+          ? "Sending queued report to server..."
+          : "Sending report to server...";
+        render();
+        setTimeout(() => {
+          const sec = state.report.startedAt ? ((Date.now() - state.report.startedAt) / 1000).toFixed(1) : "0.0";
+          stopTimer();
+          const pill = document.getElementById("report-timer");
+          if (pill) pill.textContent = "Submitted in " + sec + " s " + (Number(sec) <= 15 ? "\u2713 PASS" : "(over 15 s)");
+          state.report.sendState = "sent";
+          state.report.queuedAt = null;
+          state.report.sendMessage = bypassGps
+            ? "Sent (" + sec + " s) \u2022 Tagged \"Location not verified\""
+            : "Sent (" + sec + " s) \u2022 Server accepted report";
+          showToast("Report sent!");
+          render();
+        }, 550);
+      }
+
+      function runLocationCheckAndSend(bypassGps, fromQueue) {
+        if (bypassGps) {
+          /* Stop-list fallback is only reachable after GPS failure (never after TOO_FAR) */
+          if (state.report.sendProblem === "too_far") {
+            showToast(t("errTooFar"));
+            return;
+          }
+          finishSend(true, fromQueue);
+          return;
+        }
+        state.report.sendState = "checking_location";
+        state.report.sendProblem = null;
+        state.report.sendMessage = fromQueue
+          ? "Signal returned \u2022 " + t("checkingLocation")
+          : t("checkingLocation");
+        render();
+        setTimeout(() => {
+          if (state.gps === "poor") {
+            state.report.sendState = "error";
+            state.report.sendProblem = "poor_gps";
+            state.report.sendMessage = t("errPoorGps");
+            render();
+            return;
+          }
+          if (state.gps === "far") {
+            state.report.sendState = "error";
+            state.report.sendProblem = "too_far";
+            state.report.sendMessage = t("errTooFar");
+            render();
+            return;
+          }
+          finishSend(false, fromQueue);
+        }, 350);
+      }
+
+      function submitReport(bypassGps) {
+        if (state.auth !== "signed_in") {
+          state.report.sendState = "error";
+          state.report.sendProblem = "unauth";
+          state.report.sendMessage = t("errUnauthenticated");
+          render();
+          return;
+        }
+        if (isRestricted()) {
+          state.report.sendState = "error";
+          state.report.sendProblem = "restricted";
+          state.report.sendMessage = restrictedErrorMessage();
+          render();
+          return;
+        }
+        if (state.network === "offline") {
+          state.report.sendState = "queued";
+          state.report.sendProblem = null;
+          state.report.queuedAt = Date.now();
+          state.report.sendMessage = "Waiting for signal \u2014 queued on device (auto-discards after 5 min). Location check runs when sent.";
+          stopTimer();
+          render();
+          return;
+        }
+        runLocationCheckAndSend(bypassGps, false);
+      }
+
+      function retryQueuedReport() {
+        if (state.network === "offline") {
+          showToast("Still offline \u2014 switch Network Mode to Online (3G) to simulate signal return.");
+          return;
+        }
+        if (state.report.queuedAt && Date.now() - state.report.queuedAt > 5 * 60 * 1000) {
+          state.report.sendState = "error";
+          state.report.sendProblem = "expired";
+          state.report.queuedAt = null;
+          state.report.sendMessage = "Not sent \u2014 queued report expired after 5 minutes.";
+          render();
+          return;
+        }
+        /* Business logic: queued offline reports run the single-shot location check when sent */
+        runLocationCheckAndSend(false, true);
+      }
+
+      // Single delegated click listener (no inline onclick attributes — works even under strict CSP)
+      document.addEventListener("click", function (e) {
+        const el = e.target.closest("[data-action]");
+        if (!el || el.disabled) return;
+        const action = el.getAttribute("data-action");
+        const arg = el.getAttribute("data-arg");
+        const arg2 = el.getAttribute("data-arg2");
+
+        switch (action) {
+          case "go": go(arg); break;
+          case "forceScreen": forceScreen(arg); break;
+          case "prevSlide": {
+            const idx = (SCREENS.indexOf(state.screen) - 1 + SCREENS.length) % SCREENS.length;
+            forceScreen(SCREENS[idx]);
+            break;
+          }
+          case "nextSlide": {
+            const idx = (SCREENS.indexOf(state.screen) + 1) % SCREENS.length;
+            forceScreen(SCREENS[idx]);
+            break;
+          }
+          case "openRoute":
+            state.selectedRouteId = arg;
+            state.detailTab = "live";
+            go("S2");
+            break;
+          case "setDetailTab": state.detailTab = arg; render(); break;
+          case "setDay": state.scheduleDay = arg; render(); break;
+          case "setLang":
+            state.lang = arg;
+            showToast("UI language switched to " + arg.toUpperCase());
+            render();
+            break;
+          case "toggleFavRoute":
+            if (state.auth === "guest") { go("S5"); return; }
+            if (isRestricted()) { showToast(restrictedErrorMessage()); return; }
+            if (state.favorites.routes.includes(arg)) {
+              state.favorites.routes = state.favorites.routes.filter(x => x !== arg);
+              showToast("Removed from Saved");
+            } else {
+              state.favorites.routes.push(arg);
+              showToast("Saved route for quick access");
+            }
+            render();
+            break;
+          case "removeFavStop":
+            if (isRestricted()) { showToast(restrictedErrorMessage()); return; }
+            state.favorites.stops = state.favorites.stops.filter(s => s !== arg);
+            showToast("Removed stop from Saved");
+            render();
+            break;
+          case "respondLive":
+            if (state.auth !== "signed_in") { go("S5"); return; }
+            if (isRestricted()) { showToast(restrictedErrorMessage()); return; }
+            if (state.liveResponded[arg] === arg2) {
+              showToast(t("errConflictResponse"));
+              return;
+            }
+            state.liveResponded[arg] = arg2;
+            showToast(arg2 === "confirm" ? "Confirmed (Still true)" : arg2 === "dispute" ? "Marked Wrong (sent to moderation)" : "Flagged for moderator review");
+            render();
+            break;
+          case "swapReportRoute":
+            state.selectedRouteId = state.selectedRouteId === "ob-01" ? "bo-01" : "ob-01";
+            state.report.stop = getRoute().stops[0];
+            render();
+            break;
+          case "setReportField":
+            state.report[arg] = arg2;
+            render();
+            break;
+          case "submitReport":
+            submitReport(arg === "true");
+            break;
+          case "retryQueued":
+            retryQueuedReport();
+            break;
+          case "cancelReport":
+            resetReportStatus();
+            showToast("Cancelled");
+            render();
+            break;
+          case "mockGoogleSignIn":
+            state.auth = "needs_consent";
+            showToast("Google ID token verified (in memory only). Accept privacy notice below.");
+            render();
+            break;
+          case "acceptConsent":
+            state.auth = "signed_in";
+            showToast("Consent v2026-11-30 saved!");
+            go("S2");
+            break;
+          case "signOut":
+            state.auth = "guest";
+            state.showDeleteDialog = false;
+            showToast("Signed out \u2014 memory token cleared");
+            render();
+            break;
+          case "openDeleteDialog":
+            state.showDeleteDialog = true;
+            render();
+            break;
+          case "closeDeleteDialog":
+            state.showDeleteDialog = false;
+            render();
+            break;
+          case "confirmDeletion":
+            state.showDeleteDialog = false;
+            state.accountStatus = "deletion";
+            showToast(t("errDeletionPending"));
+            render();
+            break;
+          case "toast":
+            showToast(arg);
+            break;
+        }
+      });
+
+      // Delegated change listener for dynamic <select> inside S3
+      document.addEventListener("change", function (e) {
+        const el = e.target;
+        if (el.getAttribute("data-change") === "reportField") {
+          state.report[el.getAttribute("data-arg")] = el.value;
+          render();
+        }
+      });
+
+      // Inspector dropdowns
+      document.getElementById("ctrl-theme").addEventListener("change", function (e) {
+        state.theme = e.target.value;
+        render();
+        showToast("Theme: " + state.theme);
+      });
+      document.getElementById("ctrl-auth").addEventListener("change", function (e) {
+        state.auth = e.target.value;
+        if (state.auth === "needs_consent") forceScreen("S5");
+        else render();
+        showToast("Session: " + state.auth.replace("_", " "));
+      });
+      document.getElementById("ctrl-status").addEventListener("change", function (e) {
+        state.accountStatus = e.target.value;
+        if (state.accountStatus !== "active") {
+          if (state.auth === "guest") state.auth = "signed_in";
+        }
+        render();
+        showToast("Account status: " + state.accountStatus);
+      });
+      document.getElementById("ctrl-network").addEventListener("change", function (e) {
+        const prev = state.network;
+        state.network = e.target.value;
+        if (prev === "offline" && state.network === "online" && state.screen === "S3" && state.report.sendState === "queued") {
+          retryQueuedReport();
+          return;
+        }
+        render();
+        showToast("Network: " + state.network);
+      });
+      document.getElementById("ctrl-gps").addEventListener("change", function (e) {
+        state.gps = e.target.value;
+        if (state.gps !== "ok") {
+          state.auth = "signed_in";
+          if (state.screen !== "S3") forceScreen("S3");
+          else render();
+        } else {
+          render();
+        }
+        showToast("GPS simulation: " + state.gps + " \u2014 tap Send report to test");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
