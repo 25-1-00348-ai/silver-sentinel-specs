@@ -1,0 +1,532 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2440" height="920" viewBox="0 0 2440 920" font-family="Inter, Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title>Sentri (Dasaka) Android App Wireframes — S1 to S6</title>
+
+  <!-- Canvas background (color-bg) -->
+  <rect x="0" y="0" width="2440" height="920" fill="#f7f9f9"/>
+
+  <!-- Header -->
+  <g id="Canvas-Header">
+    <text x="40" y="42" font-size="20" font-weight="700" fill="#16211f">Sentri (Dasaka) — Android MVP Wireframes (360 × 800 dp)</text>
+    <text x="40" y="64" font-size="13" fill="#4d5f5c">Strictly Design/UI/UX/design-system.md Light tokens • Matches sentri-prototype.html • 48 dp touch targets • One response row per report</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- S1: ROUTES & SEARCH (x=40, y=90)                                       -->
+  <!-- ====================================================================== -->
+  <g id="S1-Routes-And-Search" transform="translate(40, 90)">
+    <text x="0" y="-12" font-size="13" font-weight="700" fill="#0b6158">S1 — Routes &amp; Search (Home)</text>
+
+    <!-- Phone Frame -->
+    <rect x="0" y="0" width="360" height="800" rx="20" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+
+    <!-- Status Bar -->
+    <g id="S1-StatusBar">
+      <rect x="0" y="0" width="360" height="28" rx="20" fill="#ffffff"/>
+      <rect x="0" y="14" width="360" height="14" fill="#ffffff"/>
+      <text x="18" y="19" font-size="12" font-weight="700" fill="#16211f">9:41</text>
+      <text x="296" y="19" font-size="11" fill="#4d5f5c">3G  86%</text>
+    </g>
+
+    <!-- Top App Bar -->
+    <g id="S1-TopBar">
+      <rect x="0" y="28" width="360" height="56" fill="#ffffff"/>
+      <line x1="0" y1="84" x2="360" y2="84" stroke="#d5dfdd" stroke-width="1"/>
+      <rect x="16" y="40" width="32" height="32" rx="8" fill="#0b6158"/>
+      <rect x="22" y="47" width="20" height="14" rx="3" fill="#ffffff"/>
+      <circle cx="26" cy="64" r="2.2" fill="#ffffff"/>
+      <circle cx="38" cy="64" r="2.2" fill="#ffffff"/>
+      <text x="58" y="62" font-size="20" font-weight="700" fill="#16211f">Sentri</text>
+      <rect x="240" y="44" width="104" height="24" rx="12" fill="#f7f9f9" stroke="#0b6158" stroke-width="1"/>
+      <text x="292" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0b6158">Ormoc–Baybay</text>
+    </g>
+
+    <!-- Search Input (48dp tall) -->
+    <g id="S1-SearchBar">
+      <rect x="16" y="100" width="328" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <circle cx="36" cy="123" r="6" fill="none" stroke="#4d5f5c" stroke-width="1.6"/>
+      <line x1="40.5" y1="127.5" x2="45" y2="132" stroke="#4d5f5c" stroke-width="1.6"/>
+      <text x="54" y="129" font-size="15" fill="#4d5f5c">Search route or stop...</text>
+    </g>
+
+    <!-- Section Header -->
+    <text x="16" y="172" font-size="12" font-weight="700" fill="#4d5f5c" letter-spacing="0.6">PILOT CORRIDOR ROUTES</text>
+
+    <!-- Route Card 1: Ormoc -> Baybay -->
+    <g id="S1-RouteCard-OB01">
+      <rect x="16" y="184" width="328" height="122" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <rect x="32" y="198" width="52" height="22" rx="4" fill="#0b6158"/>
+      <text x="58" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">OB-01</text>
+      <text x="284" y="213" font-size="12" fill="#4d5f5c">5 stops</text>
+      <text x="32" y="242" font-size="17" font-weight="700" fill="#16211f">Ormoc → Baybay</text>
+      <text x="32" y="262" font-size="13" fill="#4d5f5c">Ormoc Terminal via Albuera to Baybay Terminal</text>
+      <line x1="32" y1="274" x2="328" y2="274" stroke="#d5dfdd" stroke-width="1"/>
+      <rect x="32" y="282" width="60" height="18" rx="4" fill="#0b6158"/>
+      <text x="62" y="295" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Verified</text>
+      <text x="100" y="295" font-size="12" fill="#4d5f5c">Arrived now • Ordinary • 3 min ago</text>
+    </g>
+
+    <!-- Route Card 2: Baybay -> Ormoc -->
+    <g id="S1-RouteCard-BO01">
+      <rect x="16" y="318" width="328" height="122" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <rect x="32" y="332" width="52" height="22" rx="4" fill="#0b6158"/>
+      <text x="58" y="347" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">BO-01</text>
+      <text x="284" y="347" font-size="12" fill="#4d5f5c">5 stops</text>
+      <text x="32" y="376" font-size="17" font-weight="700" fill="#16211f">Baybay → Ormoc</text>
+      <text x="32" y="396" font-size="13" fill="#4d5f5c">Baybay Terminal via Albuera to Ormoc Terminal</text>
+      <line x1="32" y1="408" x2="328" y2="408" stroke="#d5dfdd" stroke-width="1"/>
+      <rect x="32" y="416" width="84" height="18" rx="4" fill="#ffffff" stroke="#b35c00" stroke-width="1"/>
+      <text x="74" y="429" text-anchor="middle" font-size="11" font-weight="700" fill="#b35c00">Unconfirmed</text>
+      <text x="124" y="429" font-size="12" fill="#4d5f5c">Seats available • Aircon • 9 min</text>
+    </g>
+
+    <!-- Cached Data Note -->
+    <g id="S1-OfflineCard">
+      <rect x="16" y="454" width="328" height="62" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="479" font-size="13" font-weight="700" fill="#16211f">Saved on device for low signal</text>
+      <text x="32" y="499" font-size="12" fill="#4d5f5c">Last updated 1 min ago • Schedules work offline</text>
+    </g>
+
+    <!-- Bottom Navigation -->
+    <g id="S1-BottomNav">
+      <rect x="0" y="736" width="360" height="64" fill="#ffffff"/>
+      <line x1="0" y1="736" x2="360" y2="736" stroke="#d5dfdd" stroke-width="1"/>
+      <rect x="30" y="744" width="60" height="28" rx="14" fill="#f7f9f9" stroke="#0b6158" stroke-width="1"/>
+      <text x="60" y="763" text-anchor="middle" font-size="12" font-weight="700" fill="#0b6158">●</text>
+      <text x="60" y="788" text-anchor="middle" font-size="12" font-weight="700" fill="#0b6158">Routes</text>
+      <text x="180" y="763" text-anchor="middle" font-size="14" fill="#4d5f5c">☆</text>
+      <text x="180" y="788" text-anchor="middle" font-size="12" fill="#4d5f5c">Saved</text>
+      <text x="300" y="763" text-anchor="middle" font-size="13" fill="#4d5f5c">○</text>
+      <text x="300" y="788" text-anchor="middle" font-size="12" fill="#4d5f5c">Account</text>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- S2: ROUTE DETAIL — LIVE (x=440, y=90)                                  -->
+  <!-- ====================================================================== -->
+  <g id="S2-Route-Detail-Live" transform="translate(440, 90)">
+    <text x="0" y="-12" font-size="13" font-weight="700" fill="#0b6158">S2 — Route Detail (Live / Schedules / Fares)</text>
+
+    <rect x="0" y="0" width="360" height="800" rx="20" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+
+    <!-- Status Bar -->
+    <g id="S2-StatusBar">
+      <rect x="0" y="0" width="360" height="28" rx="20" fill="#ffffff"/>
+      <rect x="0" y="14" width="360" height="14" fill="#ffffff"/>
+      <text x="18" y="19" font-size="12" font-weight="700" fill="#16211f">9:41</text>
+      <text x="296" y="19" font-size="11" fill="#4d5f5c">3G  86%</text>
+    </g>
+
+    <!-- Top Bar with 48x48 Back, 48x48 Favorite, 76x48 Report -->
+    <g id="S2-TopBar">
+      <rect x="0" y="28" width="360" height="56" fill="#ffffff"/>
+      <!-- 48x48 Back button -->
+      <rect x="4" y="32" width="48" height="48" rx="6" fill="#ffffff"/>
+      <text x="28" y="62" text-anchor="middle" font-size="20" fill="#16211f">←</text>
+      <text x="56" y="55" font-size="15" font-weight="700" fill="#16211f">Ormoc → Baybay</text>
+      <text x="56" y="72" font-size="12" fill="#4d5f5c">OB-01 • 5 stops</text>
+      <!-- 48x48 Favorite button -->
+      <rect x="216" y="32" width="48" height="48" rx="6" fill="#0b6158"/>
+      <text x="240" y="62" text-anchor="middle" font-size="18" fill="#ffffff">★</text>
+      <!-- 80x48 Report button -->
+      <rect x="270" y="32" width="80" height="48" rx="6" fill="#0b6158"/>
+      <text x="310" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">+ Report</text>
+    </g>
+
+    <!-- Tabs (48dp tall) -->
+    <g id="S2-Tabs">
+      <rect x="0" y="84" width="360" height="48" fill="#ffffff"/>
+      <line x1="0" y1="132" x2="360" y2="132" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="60" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#0b6158">Live</text>
+      <rect x="16" y="129" width="88" height="3" fill="#0b6158"/>
+      <text x="180" y="113" text-anchor="middle" font-size="14" fill="#4d5f5c">Schedules</text>
+      <text x="300" y="113" text-anchor="middle" font-size="14" fill="#4d5f5c">Fares</text>
+    </g>
+
+    <!-- Live Polling Meta -->
+    <text x="16" y="156" font-size="12" fill="#4d5f5c">Auto-updates every 45 s</text>
+    <text x="344" y="156" text-anchor="end" font-size="12" fill="#4d5f5c">Updated 1 min ago</text>
+
+    <!-- Live Stop Card 1: Single Report (Arrival) with dedicated response row -->
+    <g id="S2-LiveCard-1">
+      <rect x="16" y="168" width="328" height="196" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="194" font-size="15" font-weight="700" fill="#16211f">1. Ormoc City Terminal</text>
+      <rect x="270" y="178" width="60" height="20" rx="4" fill="#0b6158"/>
+      <text x="300" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Verified</text>
+
+      <rect x="32" y="204" width="66" height="20" rx="4" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="65" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#16211f">Ordinary</text>
+      <text x="106" y="218" font-size="12" fill="#4d5f5c">High confidence (3) • 3 min ago</text>
+
+      <!-- Single Report Value Tile (one response row covers one report) -->
+      <rect x="32" y="234" width="296" height="54" rx="8" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="44" y="253" font-size="11" fill="#4d5f5c">ARRIVAL REPORT</text>
+      <text x="44" y="275" font-size="15" font-weight="700" fill="#16211f">Arrived now</text>
+
+      <!-- Response Buttons (48dp tall) -->
+      <rect x="32" y="300" width="112" height="48" rx="6" fill="#ffffff" stroke="#0b6158" stroke-width="1.5"/>
+      <text x="88" y="329" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6158">Still true</text>
+
+      <rect x="152" y="300" width="96" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="200" y="329" text-anchor="middle" font-size="13" font-weight="700" fill="#16211f">Wrong</text>
+
+      <rect x="256" y="300" width="72" height="48" rx="6" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="292" y="329" text-anchor="middle" font-size="13" fill="#4d5f5c">Flag</text>
+    </g>
+
+    <!-- Live Stop Card 2: Single Report (Occupancy) with Half-Window Update Prompt -->
+    <g id="S2-LiveCard-2">
+      <rect x="16" y="376" width="328" height="202" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="402" font-size="15" font-weight="700" fill="#16211f">3. Albuera Public Market</text>
+      <rect x="246" y="386" width="84" height="20" rx="4" fill="#ffffff" stroke="#b35c00" stroke-width="1"/>
+      <text x="288" y="400" text-anchor="middle" font-size="11" font-weight="700" fill="#b35c00">Unconfirmed</text>
+
+      <rect x="32" y="412" width="96" height="20" rx="4" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="80" y="426" text-anchor="middle" font-size="11" font-weight="700" fill="#16211f">Air-conditioned</text>
+      <text x="136" y="426" font-size="12" fill="#4d5f5c">Low (1) • 10 min ago</text>
+
+      <text x="32" y="454" font-size="15" font-weight="700" fill="#16211f">Occupancy: Standing room only</text>
+
+      <!-- Still true? prompt banner (color-bg + color-focus border) -->
+      <rect x="32" y="466" width="296" height="96" rx="8" fill="#f7f9f9" stroke="#b35c00" stroke-width="1.5"/>
+      <text x="44" y="488" font-size="13" font-weight="700" fill="#16211f">Still true? Reported 10 min ago</text>
+      <rect x="44" y="500" width="130" height="48" rx="6" fill="#0b6158"/>
+      <text x="109" y="529" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Yes, still true</text>
+      <rect x="184" y="500" width="130" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="249" y="529" text-anchor="middle" font-size="13" font-weight="700" fill="#16211f">No, wrong</text>
+    </g>
+
+    <!-- Live Stop Card 3: Stale Fallback -->
+    <g id="S2-LiveCard-3">
+      <rect x="16" y="590" width="328" height="120" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="616" font-size="15" font-weight="700" fill="#16211f">5. Baybay City Terminal</text>
+      <rect x="280" y="600" width="50" height="20" rx="4" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="305" y="614" text-anchor="middle" font-size="11" font-weight="700" fill="#4d5f5c">Stale</text>
+      <text x="32" y="644" font-size="13" fill="#16211f">No fresh live report. Showing schedule fallback:</text>
+      <text x="32" y="666" font-size="15" font-weight="700" fill="#16211f">Next departure: 10:30 AM (Ordinary)</text>
+      <text x="32" y="690" font-size="12" fill="#4d5f5c">Baseline schedule • Updated Nov 28</text>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- S3: SUBMIT REPORT (x=840, y=90)                                        -->
+  <!-- ====================================================================== -->
+  <g id="S3-Submit-Report" transform="translate(840, 90)">
+    <text x="0" y="-12" font-size="13" font-weight="700" fill="#0b6158">S3 — Submit Report (&lt;= 15 s Fixed-Button Flow)</text>
+
+    <rect x="0" y="0" width="360" height="800" rx="20" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+
+    <!-- Status Bar -->
+    <g id="S3-StatusBar">
+      <rect x="0" y="0" width="360" height="28" rx="20" fill="#ffffff"/>
+      <rect x="0" y="14" width="360" height="14" fill="#ffffff"/>
+      <text x="18" y="19" font-size="12" font-weight="700" fill="#16211f">9:41</text>
+      <text x="296" y="19" font-size="11" fill="#4d5f5c">3G  86%</text>
+    </g>
+
+    <!-- Top Bar with 48x48 Close Button -->
+    <g id="S3-TopBar">
+      <rect x="0" y="28" width="360" height="56" fill="#ffffff"/>
+      <line x1="0" y1="84" x2="360" y2="84" stroke="#d5dfdd" stroke-width="1"/>
+      <rect x="4" y="32" width="48" height="48" rx="6" fill="#ffffff"/>
+      <text x="28" y="62" text-anchor="middle" font-size="18" fill="#16211f">✕</text>
+      <text x="58" y="62" font-size="18" font-weight="700" fill="#16211f">Submit report</text>
+      <rect x="274" y="44" width="70" height="24" rx="12" fill="#f7f9f9" stroke="#0b6158" stroke-width="1"/>
+      <text x="309" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0b6158">Quick tap</text>
+    </g>
+
+    <!-- Send Status Banner (above the fold at top of S3) -->
+    <g id="S3-SendStateStrip">
+      <rect x="16" y="94" width="328" height="44" rx="8" fill="#ffffff" stroke="#0b6158" stroke-width="1.5"/>
+      <text x="180" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#0b6158">Checking location • Sending • Sent • Waiting</text>
+    </g>
+
+    <!-- 1. Route with 72x48 Change button -->
+    <g id="S3-Field-Route">
+      <text x="16" y="158" font-size="12" font-weight="700" fill="#4d5f5c">1. ROUTE</text>
+      <rect x="16" y="166" width="328" height="56" rx="8" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="28" y="199" font-size="14" font-weight="700" fill="#16211f">Ormoc → Baybay (OB-01)</text>
+      <rect x="266" y="170" width="74" height="48" rx="6" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="303" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6158">Change</text>
+    </g>
+
+    <!-- 2. Bus Type (Required, right after Route) -->
+    <g id="S3-Field-BusType">
+      <text x="16" y="242" font-size="12" font-weight="700" fill="#4d5f5c">2. BUS TYPE (REQUIRED)</text>
+      <rect x="16" y="250" width="158" height="48" rx="6" fill="#0b6158"/>
+      <text x="95" y="279" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Ordinary</text>
+      <rect x="186" y="250" width="158" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="265" y="279" text-anchor="middle" font-size="14" font-weight="700" fill="#16211f">Air-conditioned</text>
+    </g>
+
+    <!-- 3. Report Type -->
+    <g id="S3-Field-ReportType">
+      <text x="16" y="318" font-size="12" font-weight="700" fill="#4d5f5c">3. REPORT TYPE</text>
+      <rect x="16" y="326" width="104" height="48" rx="6" fill="#f7f9f9" stroke="#0b6158" stroke-width="2"/>
+      <text x="68" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#0b6158">Arrival</text>
+      <rect x="128" y="326" width="104" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="180" y="355" text-anchor="middle" font-size="14" fill="#16211f">Occupancy</text>
+      <rect x="240" y="326" width="104" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="292" y="355" text-anchor="middle" font-size="14" fill="#16211f">Fare</text>
+    </g>
+
+    <!-- 4. Stop -->
+    <g id="S3-Field-Stop">
+      <text x="16" y="394" font-size="12" font-weight="700" fill="#4d5f5c">4. STOP</text>
+      <rect x="16" y="402" width="328" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="30" y="431" font-size="15" fill="#16211f">1. Ormoc City Terminal</text>
+      <text x="328" y="431" text-anchor="end" font-size="14" fill="#4d5f5c">▾</text>
+    </g>
+
+    <!-- 5. Fixed Value Buttons (Arrival) -->
+    <g id="S3-Field-StatusButtons">
+      <text x="16" y="470" font-size="12" font-weight="700" fill="#4d5f5c">5. ARRIVAL STATUS (TAP ONE)</text>
+      <rect x="16" y="478" width="328" height="48" rx="6" fill="#0b6158"/>
+      <text x="180" y="507" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Arrived now</text>
+
+      <rect x="16" y="534" width="328" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="180" y="563" text-anchor="middle" font-size="15" font-weight="700" fill="#16211f">Delayed</text>
+
+      <rect x="16" y="590" width="328" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="180" y="619" text-anchor="middle" font-size="15" font-weight="700" fill="#16211f">Not coming</text>
+    </g>
+
+    <!-- Location Privacy Note -->
+    <g id="S3-LocationNotice">
+      <rect x="16" y="650" width="328" height="58" rx="8" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="28" y="672" font-size="12" font-weight="700" fill="#16211f">Location check runs once on submit (~300 m)</text>
+      <text x="28" y="691" font-size="11" fill="#4d5f5c">Coordinates are never stored. Stop list only if GPS fails.</text>
+    </g>
+
+    <!-- Submit CTA -->
+    <g id="S3-SubmitButton">
+      <rect x="16" y="720" width="328" height="52" rx="6" fill="#0b6158"/>
+      <text x="180" y="751" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Send report</text>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- S4: SAVED FAVORITES (x=1240, y=90)                                     -->
+  <!-- ====================================================================== -->
+  <g id="S4-Saved-Favorites" transform="translate(1240, 90)">
+    <text x="0" y="-12" font-size="13" font-weight="700" fill="#0b6158">S4 — Saved (Favorites)</text>
+
+    <rect x="0" y="0" width="360" height="800" rx="20" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+
+    <!-- Status Bar -->
+    <g id="S4-StatusBar">
+      <rect x="0" y="0" width="360" height="28" rx="20" fill="#ffffff"/>
+      <rect x="0" y="14" width="360" height="14" fill="#ffffff"/>
+      <text x="18" y="19" font-size="12" font-weight="700" fill="#16211f">9:41</text>
+      <text x="296" y="19" font-size="11" fill="#4d5f5c">3G  86%</text>
+    </g>
+
+    <!-- Top Bar -->
+    <g id="S4-TopBar">
+      <rect x="0" y="28" width="360" height="56" fill="#ffffff"/>
+      <line x1="0" y1="84" x2="360" y2="84" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="16" y="62" font-size="20" font-weight="700" fill="#16211f">Saved</text>
+      <rect x="280" y="44" width="64" height="24" rx="12" fill="#f7f9f9" stroke="#0b6158" stroke-width="1"/>
+      <text x="312" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0b6158">Synced</text>
+    </g>
+
+    <!-- Favorite Routes -->
+    <text x="16" y="110" font-size="12" font-weight="700" fill="#4d5f5c">FAVORITE ROUTES</text>
+    <g id="S4-FavRouteCard">
+      <rect x="16" y="122" width="328" height="92" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="148" font-size="16" font-weight="700" fill="#16211f">Ormoc → Baybay</text>
+      <text x="32" y="170" font-size="13" fill="#4d5f5c">OB-01 • Arrived now (Ordinary)</text>
+      <text x="32" y="194" font-size="12" font-weight="700" fill="#0b6158">Verified • 3 min ago</text>
+      <rect x="284" y="142" width="48" height="48" rx="6" fill="#0b6158"/>
+      <text x="308" y="172" text-anchor="middle" font-size="18" fill="#ffffff">★</text>
+    </g>
+
+    <!-- Favorite Stops -->
+    <text x="16" y="242" font-size="12" font-weight="700" fill="#4d5f5c">FAVORITE STOPS</text>
+    <g id="S4-FavStopCard">
+      <rect x="16" y="254" width="328" height="92" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="280" font-size="16" font-weight="700" fill="#16211f">Albuera Public Market</text>
+      <text x="32" y="302" font-size="13" fill="#4d5f5c">Ormoc → Baybay • Standing room only</text>
+      <text x="32" y="326" font-size="12" font-weight="700" fill="#b35c00">Unconfirmed • 10 min ago</text>
+      <rect x="284" y="274" width="48" height="48" rx="6" fill="#0b6158"/>
+      <text x="308" y="304" text-anchor="middle" font-size="18" fill="#ffffff">★</text>
+    </g>
+
+    <!-- Offline Sync Info -->
+    <g id="S4-OfflineNote">
+      <rect x="16" y="366" width="328" height="62" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="391" font-size="13" font-weight="700" fill="#16211f">Offline-safe favorites</text>
+      <text x="32" y="411" font-size="12" fill="#4d5f5c">Edits made offline sync automatically without duplicates.</text>
+    </g>
+
+    <!-- Bottom Navigation -->
+    <g id="S4-BottomNav">
+      <rect x="0" y="736" width="360" height="64" fill="#ffffff"/>
+      <line x1="0" y1="736" x2="360" y2="736" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="60" y="763" text-anchor="middle" font-size="12" fill="#4d5f5c">●</text>
+      <text x="60" y="788" text-anchor="middle" font-size="12" fill="#4d5f5c">Routes</text>
+      <rect x="150" y="744" width="60" height="28" rx="14" fill="#f7f9f9" stroke="#0b6158" stroke-width="1"/>
+      <text x="180" y="763" text-anchor="middle" font-size="14" font-weight="700" fill="#0b6158">★</text>
+      <text x="180" y="788" text-anchor="middle" font-size="12" font-weight="700" fill="#0b6158">Saved</text>
+      <text x="300" y="763" text-anchor="middle" font-size="13" fill="#4d5f5c">○</text>
+      <text x="300" y="788" text-anchor="middle" font-size="12" fill="#4d5f5c">Account</text>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- S5: SIGN-IN & CONSENT GATE (x=1640, y=90)                              -->
+  <!-- ====================================================================== -->
+  <g id="S5-SignIn-And-Consent" transform="translate(1640, 90)">
+    <text x="0" y="-12" font-size="13" font-weight="700" fill="#0b6158">S5 — Google Sign-In &amp; Privacy Consent Gate</text>
+
+    <rect x="0" y="0" width="360" height="800" rx="20" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+
+    <!-- Status Bar -->
+    <g id="S5-StatusBar">
+      <rect x="0" y="0" width="360" height="28" rx="20" fill="#ffffff"/>
+      <rect x="0" y="14" width="360" height="14" fill="#ffffff"/>
+      <text x="18" y="19" font-size="12" font-weight="700" fill="#16211f">9:41</text>
+      <text x="296" y="19" font-size="11" fill="#4d5f5c">3G  86%</text>
+    </g>
+
+    <!-- Top Bar with 48x48 Back Button -->
+    <g id="S5-TopBar">
+      <rect x="0" y="28" width="360" height="56" fill="#ffffff"/>
+      <line x1="0" y1="84" x2="360" y2="84" stroke="#d5dfdd" stroke-width="1"/>
+      <rect x="4" y="32" width="48" height="48" rx="6" fill="#ffffff"/>
+      <text x="28" y="62" text-anchor="middle" font-size="20" fill="#16211f">←</text>
+      <text x="58" y="62" font-size="18" font-weight="700" fill="#16211f">Sign in &amp; privacy</text>
+    </g>
+
+    <!-- Hero -->
+    <g id="S5-Hero">
+      <rect x="16" y="106" width="48" height="48" rx="12" fill="#0b6158"/>
+      <rect x="26" y="118" width="28" height="18" rx="4" fill="#ffffff"/>
+      <circle cx="32" cy="142" r="3" fill="#ffffff"/>
+      <circle cx="48" cy="142" r="3" fill="#ffffff"/>
+      <text x="16" y="182" font-size="22" font-weight="700" fill="#16211f">Contribute to Sentri</text>
+      <text x="16" y="204" font-size="14" fill="#4d5f5c">Sign in with Google to submit reports, confirm live</text>
+      <text x="16" y="224" font-size="14" fill="#4d5f5c">updates, and save your favorite routes and stops.</text>
+    </g>
+
+    <!-- Google Sign-In Button (48dp tall) -->
+    <g id="S5-GoogleButton">
+      <rect x="16" y="246" width="328" height="48" rx="6" fill="#ffffff" stroke="#16211f" stroke-width="1.2"/>
+      <text x="180" y="276" text-anchor="middle" font-size="15" font-weight="700" fill="#16211f">G   Continue with Google</text>
+    </g>
+
+    <!-- Consent Card -->
+    <g id="S5-ConsentCard">
+      <rect x="16" y="314" width="328" height="346" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="344" font-size="16" font-weight="700" fill="#16211f">Privacy notice (v2026-11-30)</text>
+      <text x="32" y="366" font-size="13" fill="#4d5f5c">Required once before you can submit reports:</text>
+
+      <text x="32" y="396" font-size="13" fill="#16211f">• Phone location is read once on submit to check</text>
+      <text x="42" y="414" font-size="13" fill="#16211f">proximity (~300 m). Coordinates are never saved.</text>
+
+      <text x="32" y="442" font-size="13" fill="#16211f">• Reports show the bus and stop — never your</text>
+      <text x="42" y="460" font-size="13" fill="#16211f">name or identity to other commuters.</text>
+
+      <text x="32" y="488" font-size="13" fill="#16211f">• Session tokens stay in memory only and are</text>
+      <text x="42" y="506" font-size="13" fill="#16211f">never written to device storage.</text>
+
+      <text x="32" y="534" font-size="13" fill="#16211f">• Raw reports are deleted after 90 days; you can</text>
+      <text x="42" y="552" font-size="13" fill="#16211f">delete your account anytime.</text>
+
+      <!-- 48dp Privacy Policy link row -->
+      <rect x="32" y="562" width="296" height="48" rx="6" fill="#ffffff"/>
+      <text x="32" y="591" font-size="13" font-weight="700" fill="#0b6158">Read full Privacy Policy →</text>
+
+      <!-- Accept CTA (48dp tall) -->
+      <rect x="32" y="612" width="296" height="48" rx="6" fill="#0b6158"/>
+      <text x="180" y="641" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Accept &amp; Continue</text>
+    </g>
+
+    <text x="180" y="692" text-anchor="middle" font-size="12" fill="#4d5f5c">You can still browse all routes as a Guest without signing in.</text>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- S6: ACCOUNT & SETTINGS (x=2040, y=90)                                  -->
+  <!-- ====================================================================== -->
+  <g id="S6-Account-And-Settings" transform="translate(2040, 90)">
+    <text x="0" y="-12" font-size="13" font-weight="700" fill="#0b6158">S6 — Account, Language &amp; Status</text>
+
+    <rect x="0" y="0" width="360" height="800" rx="20" fill="#f7f9f9" stroke="#d5dfdd" stroke-width="1"/>
+
+    <!-- Status Bar -->
+    <g id="S6-StatusBar">
+      <rect x="0" y="0" width="360" height="28" rx="20" fill="#ffffff"/>
+      <rect x="0" y="14" width="360" height="14" fill="#ffffff"/>
+      <text x="18" y="19" font-size="12" font-weight="700" fill="#16211f">9:41</text>
+      <text x="296" y="19" font-size="11" fill="#4d5f5c">3G  86%</text>
+    </g>
+
+    <!-- Top Bar -->
+    <g id="S6-TopBar">
+      <rect x="0" y="28" width="360" height="56" fill="#ffffff"/>
+      <line x1="0" y1="84" x2="360" y2="84" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="16" y="62" font-size="20" font-weight="700" fill="#16211f">Account</text>
+    </g>
+
+    <!-- Profile Card -->
+    <g id="S6-ProfileCard">
+      <rect x="16" y="100" width="328" height="86" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <circle cx="52" cy="143" r="22" fill="#f7f9f9" stroke="#0b6158" stroke-width="1"/>
+      <text x="52" y="149" text-anchor="middle" font-size="15" font-weight="700" fill="#0b6158">JR</text>
+      <text x="86" y="138" font-size="16" font-weight="700" fill="#16211f">Juan Rider</text>
+      <text x="86" y="158" font-size="13" fill="#4d5f5c">Contributor • Consent v2026-11-30</text>
+      <rect x="276" y="114" width="54" height="20" rx="4" fill="#0b6158"/>
+      <text x="303" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Active</text>
+    </g>
+
+    <!-- Language Card (48dp buttons) -->
+    <g id="S6-LanguageCard">
+      <rect x="16" y="200" width="328" height="106" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="226" font-size="14" font-weight="700" fill="#16211f">Language (UI labels)</text>
+      <rect x="32" y="242" width="92" height="48" rx="6" fill="#0b6158"/>
+      <text x="78" y="271" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">English</text>
+      <rect x="134" y="242" width="92" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="180" y="271" text-anchor="middle" font-size="13" fill="#16211f">Filipino</text>
+      <rect x="236" y="242" width="92" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="282" y="271" text-anchor="middle" font-size="13" fill="#16211f">Bisaya</text>
+    </g>
+
+    <!-- Legal Links Card -->
+    <g id="S6-LegalCard">
+      <rect x="16" y="320" width="328" height="214" rx="12" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="346" font-size="12" font-weight="700" fill="#4d5f5c">PRIVACY &amp; LEGAL</text>
+      <text x="32" y="382" font-size="15" fill="#16211f">Privacy Policy</text>
+      <text x="324" y="382" text-anchor="end" font-size="15" fill="#4d5f5c">›</text>
+      <line x1="32" y1="398" x2="328" y2="398" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="428" font-size="15" fill="#16211f">Terms of Use</text>
+      <text x="324" y="428" text-anchor="end" font-size="15" fill="#4d5f5c">›</text>
+      <line x1="32" y1="444" x2="328" y2="444" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="474" font-size="15" fill="#16211f">Cookie Notice</text>
+      <text x="324" y="474" text-anchor="end" font-size="15" fill="#4d5f5c">›</text>
+      <line x1="32" y1="490" x2="328" y2="490" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="32" y="518" font-size="15" fill="#16211f">Data Deletion Info</text>
+      <text x="324" y="518" text-anchor="end" font-size="15" fill="#4d5f5c">›</text>
+    </g>
+
+    <!-- Account Actions (48dp tall, strictly design-system.md colors) -->
+    <g id="S6-AccountActions">
+      <rect x="16" y="550" width="328" height="48" rx="6" fill="#ffffff" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="180" y="579" text-anchor="middle" font-size="14" font-weight="700" fill="#16211f">Sign out</text>
+
+      <rect x="16" y="610" width="328" height="48" rx="6" fill="#ffffff" stroke="#b35c00" stroke-width="1.5"/>
+      <text x="180" y="639" text-anchor="middle" font-size="14" font-weight="700" fill="#16211f">Delete my account</text>
+    </g>
+
+    <!-- Bottom Navigation -->
+    <g id="S6-BottomNav">
+      <rect x="0" y="736" width="360" height="64" fill="#ffffff"/>
+      <line x1="0" y1="736" x2="360" y2="736" stroke="#d5dfdd" stroke-width="1"/>
+      <text x="60" y="763" text-anchor="middle" font-size="12" fill="#4d5f5c">●</text>
+      <text x="60" y="788" text-anchor="middle" font-size="12" fill="#4d5f5c">Routes</text>
+      <text x="180" y="763" text-anchor="middle" font-size="14" fill="#4d5f5c">☆</text>
+      <text x="180" y="788" text-anchor="middle" font-size="12" fill="#4d5f5c">Saved</text>
+      <rect x="270" y="744" width="60" height="28" rx="14" fill="#f7f9f9" stroke="#0b6158" stroke-width="1"/>
+      <text x="300" y="763" text-anchor="middle" font-size="13" font-weight="700" fill="#0b6158">●</text>
+      <text x="300" y="788" text-anchor="middle" font-size="12" font-weight="700" fill="#0b6158">Account</text>
+    </g>
+  </g>
+</svg>

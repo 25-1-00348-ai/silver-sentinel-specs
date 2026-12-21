@@ -46,7 +46,8 @@ Needs: F-02, F-03, F-11 and F-22.
 | AC-31 | Contribution is blocked until the current notice version is accepted | UI test |
 | AC-32 | Suspended and deletion-pending states show their message; suspension shows reason and appeal email | UI test |
 | AC-33 | Favorites survive offline edits and sync without duplicates | Integration test |
-| AC-34 | Tokens and the local database are excluded from backup | Backup test |
+| AC-34 | No token or account data is written to storage (the token is kept in memory only) | Code review and test |
+| AC-35 | A real Google account signs in on a phone and the account row appears | Manual record |
 
 ## M4 — Reporting
 
@@ -83,7 +84,7 @@ The 48 dp target is Android's Material guidance; the web design system uses 44 p
 
 | Decision | Blocks |
 |---|---|
-| Sign-in specification (Francois-Beltran builds it) | M3 onward |
+| ~~Sign-in specification~~ Decided 2026-12-09 in `Design/auth/google-sign-in.md`; the API route is built, the Android side is not | M3 |
 | Application ID (the app name is Sentri) | M0 |
 | Routes for a stop (F-14) | M1 |
 | Fare shown when baseline and crowd differ (F-25) | M2 |
